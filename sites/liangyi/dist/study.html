@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#072d28">
+  <meta name="description" content="在原牌桌上逐巡回放两仪立直，比较切牌、鸣牌、和牌与放过的推演收支和本局影响。">
+  <title>牌桌复盘 · 两仪立直</title>
+  <link rel="icon" href="./art/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./ui/tiles.css">
+  <link rel="stylesheet" href="./ui/board.css">
+  <link rel="stylesheet" href="./ui/desk.css">
+  <link rel="stylesheet" href="./ui/fit.css">
+  <link rel="stylesheet" href="./ui/verdant.css">
+  <link rel="stylesheet" href="./ui/controls-glass.css">
+  <link rel="stylesheet" href="./ui/settlement.css">
+  <link rel="stylesheet" href="./study/study.css">
+</head>
+<body>
+  <main class="studio" id="studio">
+    <section class="screen" aria-label="牌桌回放">
+      <div id="board"></div>
+      <div id="floating" hidden></div>
+      <div class="transport">
+        <div class="progress-line">
+          <span id="frameNo">—</span>
+          <div class="scrubber">
+            <div id="track"><i></i></div><div id="markers" aria-hidden="true"></div>
+            <input type="range" id="seek" min="0" max="1" value="0" step="1" aria-label="拖动回放进度">
+          </div>
+          <span id="frameCount">—</span>
+        </div>
+        <div class="playback">
+          <div class="left-control">
+            <button type="button" id="restart" data-icon="restart" title="回到起手 (Home)" aria-label="回到起手"></button>
+            <button type="button" id="jumpMode" aria-pressed="false" title="只停在当前视角可以选择的时刻"><i></i>只看决策</button>
+          </div>
+          <div class="steps">
+            <button id="lastCut" data-icon="prevCut" aria-label="上个决策" title="上个决策 (↑)"></button>
+            <button id="prev" data-icon="prev" aria-label="上一步" title="上一步 (←)"></button>
+            <button id="play" data-icon="play" aria-label="播放" title="播放或暂停 (空格)"></button>
+            <button id="next" data-icon="next" aria-label="下一步" title="下一步 (→)"></button>
+            <button id="nextCut" data-icon="nextCut" aria-label="下个决策" title="下个决策 (↓)"></button>
+          </div>
+          <div class="right-control">
+            <button id="speed" title="切换播放速度" aria-label="播放速度">1×</button>
+            <button id="panelToggle" data-icon="panel" aria-pressed="true" aria-label="切换分析栏" title="切换分析栏 (A)"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <aside id="notes" aria-label="本局分析">
+      <header class="rail-head">
+        <h1>牌桌复盘</h1>
+        <button class="text-link" id="library"><span data-icon="library"></span>牌谱库</button>
+      </header>
+      <div class="rail-body">
+        <section class="subject">
+          <div class="title-line"><div id="caseName">正在读取牌谱…</div><button id="copyStep" title="复制当前这一步的链接" aria-label="复制当前这一步的链接" data-icon="link"></button><button id="method" title="分析方法" aria-label="分析方法" data-icon="info"></button></div>
+          <div class="perspective">
+            <label for="perspective">视角</label>
+            <select id="perspective" aria-label="回放视角"></select>
+            <span id="teacher">分析引擎</span>
+          </div>
+        </section>
+        <nav class="switcher" aria-label="分析类型">
+          <button data-tab="cut" aria-pressed="true">逐手判断</button>
+          <button data-tab="score" aria-pressed="false">本局评分 <strong id="rating"></strong></button>
+        </nav>
+        <div id="sheet"></div>
+      </div>
+      <div class="rail-footer">
+        <button id="experiments"><span data-icon="chart"></span>训练与实测</button>
+        <button id="instructions">评分说明 <span data-icon="info"></span></button>
+      </div>
+    </aside>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title"></h2><button data-close data-icon="close" aria-label="关闭"></button></div>
+    <div id="contents"></div>
+  </dialog>
+  <div role="status" id="notice" hidden></div>
+  <noscript>请开启 JavaScript 后查看牌谱。</noscript>
+  <script type="module" src="./study/study.js"></script>
+</body>
+</html>

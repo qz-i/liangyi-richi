@@ -1,0 +1,73 @@
+#monograph{display:none}
+@page{size:A4 portrait;margin:0}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transition:none!important}
+ html,body{padding:0!important;margin:0!important;background:#fff!important;color:#143e34!important;max-width:none!important;width:auto!important;scroll-padding:0!important}
+ body>*:not(#monograph){display:none!important}
+ #monograph{display:block;font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-size:10.5pt;line-height:1.73}
+ #monograph .leaf{display:flex;flex-direction:column;width:210mm;height:296.5mm;padding:14mm 15.5mm 11mm;background:#f9faf5;overflow:visible;break-after:page;position:relative}
+ #monograph .leaf:last-child{break-after:auto}
+ .leaf .folio,.leaf .running,.leaf .ruler{display:flex;align-items:center;justify-content:space-between;gap:12px}
+ .leaf .running{padding-bottom:3.7mm;border-bottom:.3mm solid #bdcfc2;font-size:9pt;letter-spacing:.1em;color:#266952;font-weight:600}
+ .leaf .folio{font-size:8.5pt;color:#4a6e5f;line-height:1.5;margin-top:auto;padding-top:3mm;border-top:.22mm solid #bcd2c0}
+ .leaf .folio strong{font-family:Georgia,"Liberation Serif",serif;font-size:11.5pt;color:#28614b;letter-spacing:.1em}
+ .leaf .article{margin:7mm 0 4mm}
+ .leaf h2{font:650 23pt/1.3 var(--serif);color:#103f33;letter-spacing:.035em;margin:0 0 3.7mm}
+ .leaf .standfirst{margin:0 0 6mm;color:#3e6657;font-size:10.6pt;line-height:1.85;text-wrap:pretty}
+ .leaf h3{font:650 13pt/1.5 var(--serif);color:#144e3d;margin:6mm 0 2.5mm}
+ .leaf h4{font-weight:600;color:#2c5b49;font-size:10.5pt;margin:3mm 0 1mm}
+ .leaf p,.leaf p+p{margin:1.8mm 0 0}.leaf b{font-weight:650;color:#0c5741}
+ .leaf small,.leaf .annotation{display:block;font-size:8.9pt;line-height:1.75;color:#557267}
+ .leaf .annotation{margin-top:3.2mm}
+ .leaf .spot{border-radius:3.6mm;padding:4mm 5mm;background:#e6f2e8;color:#224f3f;margin:5mm 0 0;border-left:1.2mm solid #2f7c5b}
+ .leaf .spot.amber{background:#f6efdd;border-left-color:#bb8d39;color:#6c5426}
+ .leaf .spot h4{margin:0 0 1.8mm;font-size:11.5pt}
+ .leaf .spot p:first-child{margin:0}
+ .leaf .numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:3mm;margin:5mm 0}
+ .leaf .number{padding:3.5mm 4mm 4.5mm;border-radius:3.2mm;background:#e8f1e6;border:.23mm solid #d6e7d8}
+ .leaf .number span{color:#446e59;font-size:8.8pt;display:block;line-height:1.4;margin-bottom:2.5mm}
+ .leaf .number strong{font:500 18pt/1.18 Georgia,"Liberation Serif",var(--serif);color:#0e5943;letter-spacing:-.02em;white-space:nowrap}
+ .leaf .number em{font:500 10.3pt/1.2 var(--sans);margin-left:1mm}
+ .leaf .duet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4.5mm}
+ .leaf table{width:100%;font-size:9.5pt;white-space:nowrap;border-spacing:0;background:white;border-collapse:separate;border-radius:3mm;overflow:hidden;box-shadow:0 0 0 .2mm #d6e2d6}
+ .leaf th,.leaf td,.leaf th:first-child,.leaf td:first-child{position:static;padding:1.78mm 2.4mm;line-height:1.5;box-shadow:none;vertical-align:middle}
+ .leaf th,.leaf thead th:first-child{font-size:8.9pt;color:#edf8e8;background:#17533f;border:0}
+ .leaf td,.leaf td:first-child{border-bottom:.18mm solid #e1e9df;color:#22473d}
+ .leaf tr:nth-child(even) td{background:#f1f6ed}.leaf td:first-child{font-weight:500}.leaf .emph td{background:#e0f0e2!important;color:#08533e;font-weight:650}
+ .leaf .tight td,.leaf .tight th{font-size:8.6pt;padding:1.16mm 1.95mm;line-height:1.39}
+ .leaf .micro td,.leaf .micro th{font-size:8.3pt;padding:1mm 1.7mm;line-height:1.35}
+ .leaf .smalltable td,.leaf .smalltable th{font-size:8.75pt;padding:1.55mm 2mm}
+ .leaf .stripe{position:relative;width:100%;height:1.5mm;border-radius:4px;margin-top:1.4mm;display:block;background:#dfe9df}
+ .leaf .stripe i{height:100%;border-radius:4px;background:#4e9876;display:block;min-width:1px}
+ .leaf .quiet{color:#36765d;letter-spacing:.2em;font-size:9pt}
+ .leaf .miniHand{margin:3mm 0 4.5mm;display:flex;gap:2mm;justify-content:center;align-items:center;padding:5mm;background:linear-gradient(132deg,#1e5745,#0f4238);border-radius:4mm}
+ .leaf .rack{--tile-w:9mm;gap:1.7mm;justify-content:center;display:flex}
+ .leaf .rack>span{gap:.18mm}.leaf .rack>span:last-child{margin-left:1mm}
+ .leaf .ly-tile-art{print-color-adjust:exact}.leaf .rowchart{max-width:144mm;margin:auto}.leaf .rowchart .chart{width:100%;height:51mm;margin:0;overflow:visible}
+ .leaf .keyline{font-size:9pt;color:#547166;margin-top:2mm}
+ .leaf .logo{display:flex;gap:3mm;align-items:center;font-size:13.5pt;letter-spacing:.09em;font-family:var(--serif)}
+ .leaf .logo svg{height:10mm;width:10mm}
+ #monograph .jacket{background:linear-gradient(130deg,rgba(0,35,28,.93),rgba(5,54,39,.60) 52%,rgba(4,43,33,.95)),linear-gradient(0deg,#07372d 8%,transparent 60%),var(--coverImage) center/cover;color:#edf7e7;padding:16mm 16mm 14mm}
+ .jacket .article{margin:0}.jacket .running,.jacket .folio{color:#d3edda;border-color:#d6f2d655}
+ .jacket h1{font-family:var(--serif);font-size:42pt;line-height:1.32;letter-spacing:.04em;color:#f8f7e8;margin:21mm 0 7mm}
+ .jacket h1 span{color:#efda98}
+ .jacket .introtype{color:#dfebd5;line-height:1.9;font-size:12pt;width:140mm;margin:0}
+ .jacket .tag{color:#fcdd9c;letter-spacing:.18em;font-size:9.5pt;font-weight:500}
+ .jacket .sash{margin-top:13mm;border:1px solid #d8f1d352;border-radius:5mm;background:#0733298e;padding:6mm}
+ .jacket .herofigure{font:normal 39pt/1.25 Georgia,"Liberation Serif",var(--serif);color:#ffe3a1;letter-spacing:-.025em;margin-top:1mm}
+ .jacket .herofigure em{font:normal 17pt var(--serif);color:#f9eac3;margin-left:2mm}
+ .jacket .sash p{color:#e6f0df;font-size:10pt;line-height:1.7}
+ .jacket .miniHand{background:none;justify-content:flex-start;margin:6mm 0 3mm;padding:0;gap:1mm}
+ .jacket .rack{--tile-w:9.8mm}.jacket .folio strong{color:#f2dfa1}.jacket .folio{font-size:9pt}.jacket .folio a{color:#f0e7bc}
+ .jacket .counts{display:grid;grid-template-columns:1fr 1fr;gap:6mm 9mm;margin:13mm 0 0}.jacket .counts strong{font:normal 19pt/1.24 Georgia,"Liberation Serif",var(--serif);display:block;margin-top:1.2mm;color:#fff3cf}
+ .jacket .counts span{color:#c7dfce;font-size:9pt;letter-spacing:.14em}
+ .leaf .indexLink{color:#185642;text-decoration:underline;text-underline-offset:2px;text-decoration-color:#6aa48c}
+ .leaf .callRow{display:grid;grid-template-columns:13mm auto;gap:4mm;margin:5mm 0;align-items:start}.leaf .callRow em{background:#e2ede3;border-radius:50%;font:normal 13pt/12mm var(--serif);width:12mm;height:12mm;text-align:center;color:#16644e}
+ .leaf .callRow p{margin:0}.leaf .callRow strong{display:block;margin-bottom:1mm;color:#154e3e}
+}
+@media print{
+ .leaf .article,.leaf .running,.leaf .folio{flex:none}
+ .leaf table.tight :is(th,td):first-child{font-size:8.6pt;padding:1.16mm 1.95mm;line-height:1.39}
+ .leaf table.micro :is(th,td):first-child{font-size:8.3pt;padding:1mm 1.7mm;line-height:1.35}
+ .leaf table.smalltable :is(th,td):first-child{font-size:8.75pt;padding:1.55mm 2mm}
+}

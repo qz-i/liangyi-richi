@@ -1,0 +1,37 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {build} from 'esbuild';
+import {replay} from './replay.mjs';
+import {label,short} from '../dist/core/tiles.js';
+const D=path.resolve(process.argv[2]||'search'),read=s=>fs.readFileSync(path.join(D,s),'utf8');
+const state=read('state.txt').trim().split(/\s+/);
+const keys=read('run.log').split('\n')[0].split(/\s+/);
+if(state.length!==keys.length)throw Error('state header');
+const summary=Object.fromEntries(keys.map((k,i)=>[k,i?Number(state[i]):state[i]]));
+const rows=JSON.parse(read('hands.json')),names={};
+for(let g=1;g<=8;g++)for(const v of JSON.parse(fs.readFileSync('g'+g+'.json','utf8')))names[v.id]=v.name;
+const required=['立直','门前清自摸和','混一色','平和','全带幺九','两般高'];
+const compact=[];
+for(const r of rows){
+ const {frames,out}=replay(r),w=out.winners.find(x=>x.seat===r.seat),a=w.score;
+ const role=a.yaku.map(y=>y.name);
+ if(r.type==='six'&&(!required.every(name=>role.includes(name))||a.fu!==20||a.wait!=='ryanmen'||w.from!==null))throw Error('target validation');
+ if(r.type==='four'&&(!role.includes('四杠子')||a.yakuman<2||w.melds.filter(m=>m.type.endsWith('kan')).length!==4))throw Error('kan validation');
+ const stats={type:r.type,hand:r.idx+1,match:r.match+1,ordinal:r.ordinal,round:'东南'[Math.floor(r.rd/4)]+'一二三四'[r.rd%4]+'局',honba:r.h,sticks:r.pot,player:r.ids[r.seat],name:names[r.ids[r.seat]],wind:'东南西北'[(r.seat+4-r.d)%4],turn:r.turn,wall:r.left,win:label(w.tile),source:w.from===null?'自摸':r.ids[w.from]+'号放铳',tiles:w.hand.map(short),melds:w.melds.map(m=>[m.type,...m.tiles.map(short)]),yaku:role,details:a.yaku,wait:a.wait,limit:a.limit,fu:a.fu,han:a.han,plus:a.plus,base:a.base,yakuman:a.yakuman,points:r.high,before:r.before,after:out.points,net:r.delta[r.seat],steps:frames.length-1};
+ compact.push(stats);
+ if(['six','four'].includes(r.type))console.log(JSON.stringify(stats));
+}
+if(compact.filter(x=>x.type==='four').length!==summary.four||compact.filter(x=>x.type==='six').length!==summary.six)throw Error('hit count');
+const finished=summary.phase.startsWith('stop');
+if(finished&&(summary.six<1||summary.four<1||rows.at(-1).idx+1!==summary.hands))throw Error('incorrect stop');
+const modes={six:'六役同和',four:'四杠子',double:'双立直复合',near:'近似牌例'};
+const winnerRows=compact.filter(v=>v.type!=='near').map(v=>[modes[v.type],v.hand,v.match,v.ordinal,v.round,v.honba,v.player,v.name,v.wind,v.turn,v.win,v.source,v.tiles.join(' '),v.melds.map(m=>m.join(' ')).join(' / '),v.yaku.join('、'),v.yakuman||0,v.yakuman?'':v.han,v.yakuman?'':v.fu,v.limit,v.points,v.net]);
+const csv='\ufeff'+'目标,局号,半庄号,局序,局别,本场,程序号,程序名,座风,巡目,和张,和法,手牌含和张,副露与暗杠,役,役满倍数,牌翻,符,上限,打点,净收支\r\n'+winnerRows.map(x=>x.join(',')).join('\r\n');
+fs.writeFileSync(path.join(D,'hits.csv'),csv+'\r\n');
+fs.writeFileSync(path.join(D,'summary.json'),JSON.stringify({summary,results:compact},null,2));
+const js=(await build({entryPoints:['showcase.js'],write:false,bundle:true,minify:true,format:'iife',target:'es2020'})).outputFiles[0].text;
+const data=JSON.stringify({names,rows,summary}).replaceAll('<','\\u003c');
+let html=fs.readFileSync('showcase.html','utf8').replace('@@GARDEN@@',()=> 'data:image/webp;base64,'+fs.readFileSync('../dist/art/verdant.webp').toString('base64')).replace('@@TILES@@',()=>fs.readFileSync('../dist/ui/tiles.css','utf8')).replace('@@DATA@@',()=>data).replace('@@JS@@',()=>js);
+if(!summary.six)html=html.replaceAll('六役同和与四杠子','四杠子实战回放').replace('id="six"','id="six" hidden').replace('同一局内凑齐六个役，或独自开四杠后和牌。两项目标分别计数。以下收录全部命中局，以及可供对照的近似牌例。','已和出四杠子。六役同和仍在续跑，对照手不计入目标。').replace('达到两项目标即停','达到两项目标才会停止');
+fs.writeFileSync(path.join(D,'Replay.html'),html);
+console.log('Validated',rows.length,'replays');

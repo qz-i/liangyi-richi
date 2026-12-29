@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两仪立直 · 全量牌谱库</title>
+<style>@@TILES@@</style>
+<style>@@LIBRARY_CSS@@</style></head><body><main>
+<div class="topline j"><div><span class="seal">谱</span>两仪立直　·　全量牌谱库</div><div class="thin">本地文件 · 离线回放</div></div>
+<h1>查找稀有和牌，逐巡回放</h1>
+<p class="intro">选择一卷 <code>.lyr.gz</code> 牌谱。文件在浏览器内解压。按局号或役种筛选后，点选一手即可逐巡回放。</p>
+<section class="sheet">
+ <div class="bar"><h2>载入本地牌谱</h2><span class="thin" id="filemeta">尚未载入</span></div>
+ <div class="loadrow"><input id="archive" type="file" accept=".gz,.lyr.gz,application/gzip"><span class="thin">支持浏览器内置 gzip 解压的新版浏览器</span></div>
+ <div id="status" class="status" role="status">选择牌谱分卷即可开始。文件不会上传。</div><div class="progressline"><i id="loadbar"></i></div>
+ <div class="toolbar">
+  <label class="field">局号（精确）<input id="handSearch" inputmode="numeric" placeholder="例如 43809502"></label>
+  <label class="field">桌上程序<input id="program" inputmode="numeric" placeholder="1–24，留空不限"></label>
+  <label class="field">役满与牌例<select id="category"><option value="">全部类别</option></select></label>
+  <label class="field">包含役种<select id="role"><option value="">全部役种</option></select></label>
+  <label class="field">最低打点<input id="minPoints" inputmode="numeric" placeholder="不限"></label>
+  <label class="field">最高打点<input id="maxPoints" inputmode="numeric" placeholder="不限"></label>
+ </div>
+ <div class="bar" style="margin-top:10px"><label class="field" style="min-width:150px">每页条数<select id="pageSize"><option>25</option><option selected>50</option><option>100</option></select></label><button id="search" class="primary">应用筛选</button><span id="matchCount" class="thin">等待牌谱</span></div>
+</section>
+<div class="catalog">
+ <section class="sheet"><div class="resultbar"><h2>命中牌例</h2><div class="actions"><button id="prevResult">上一例</button><button id="nextResult">下一例</button><button id="random" class="subtle">随机</button></div></div>
+  <div id="list" class="list"><div class="empty">载入一卷牌谱后，结果会列在这里。</div></div>
+  <div class="pager"><button id="prevPage">上一页</button><span id="pageLabel" class="thin">第 0 / 0 页</span><button id="nextPage">下一页</button></div>
+ </section>
+ <section class="sheet" id="record"><div class="empty">选中一条牌例即可开始回放。</div></section>
+</div>
+</main><script>@@APP@@</script></body></html>

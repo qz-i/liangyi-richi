@@ -1,0 +1,20 @@
+{
+  "name": "liangyi-riichi",
+  "type": "module",
+  "private": true,
+  "version": "1.0.0",
+  "description": "两仪立直 · 四人麻将",
+  "scripts": {
+    "test": "node --test --test-isolation=none tests/*.mjs",
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "build": "node tools/build-worker.mjs",
+    "offline": "node tools/offline.mjs dist/index.html outputs/Liangyi-Riichi.html",
+    "offline:play": "node tools/offline.mjs dist/index.html outputs/Liangyi-Play.html --play",
+    "offline:rules": "node tools/offline.mjs dist/rules.html outputs/Liangyi-Rules.html"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "jsdom": "^26.1.0"
+  }
+}

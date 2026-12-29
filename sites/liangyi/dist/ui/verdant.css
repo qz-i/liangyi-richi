@@ -1,0 +1,295 @@
+@import "./palette.css";
+
+/* This surface starts at the edge of the viewport. The art, specular pass,
+   real tiles and interactive panes are four independently composited planes. */
+.ly-table {
+  --ly-sans:"Segoe UI Variable Text","SF Pro Text",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --ly-serif:var(--ly-sans);
+  --ly-gold:#d5ff98;
+  --ly-gold-dim:#a7e9c6;
+  --ly-jade:#82fdb8;
+  --ly-cream:#f8fffc;
+  --ly-muted:#ceeadd;
+  --frost:linear-gradient(147deg,rgba(255,255,255,.19),rgba(208,255,232,.057) 39%,rgba(0,92,64,.032) 70%,rgba(160,255,231,.1));
+  --pane-fill:var(--frost),rgba(2,56,41,.7);
+  --pane-edge:rgba(228,255,245,.39);
+  --pane-shadow:inset 0 1px 1px #ffffff4d,inset 0 -1px 1.5px #c1fff137,0 1px 3px #002e2140,0 10px 27px -6px #002c224d;
+  --pane-blur:blur(17px) saturate(154%);
+  --spring:cubic-bezier(.2,.82,.24,1.06);
+  --glow:#d6ff89;
+  background:#09724d url('../art/verdant.webp') 50% 50% / 100% 100% no-repeat;
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+  color-scheme:dark;
+}
+.ly-table > .ly-refraction {
+  position:absolute;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%;
+  opacity:0;transition:opacity 550ms ease;
+}
+.ly-refraction[data-ready] { opacity:1 }
+.ly-table .ly-stage {background:transparent}
+.ly-table .ly-stage::before {
+  inset:0;
+  background:
+    radial-gradient(ellipse 55% 44% at 12% -10%,#d5ff9426,transparent),
+    radial-gradient(ellipse 55% 74% at 99% 25%,#00fac81a,transparent);
+  opacity:.8;
+  animation:ly-leaf-light 12s ease-in-out infinite alternate;
+}
+@keyframes ly-leaf-light { from {opacity:.42} to {opacity:1} }
+.ly-table .ly-stage::after {
+  background:
+    linear-gradient(to top,rgba(1,36,29,.75),rgba(2,43,28,.26) 10%,rgba(2,46,31,0) 26%),
+    radial-gradient(ellipse at 50% 42%,#001f1612 0%,transparent 70%);
+}
+.ly-stage .ly-loom,.ly-stage .ly-corner,.ly-stage .ly-felt-inlay,
+.ly-board-header::before,.ly-table .ly-felt::before,.ly-table .ly-felt::after { display:none }
+.ly-table .ly-felt {
+  inset:0;border:0;border-radius:0;box-shadow:none;
+  background:radial-gradient(ellipse 40% 33% at 50% var(--middle),rgba(0,57,41,.19),transparent);
+}
+.ly-table .ly-table-gleam {
+  background:radial-gradient(ellipse,#ecffda18,#c4ffda0b 40%,transparent 71%);
+}
+.ly-table button:focus-visible,.ly-table .ly-compass-inner:focus-visible {
+  outline:2px solid #f0ffc5;outline-offset:3px;
+}
+/* A continuous sheet of acrylic keeps the command rail clear of the draw. */
+.ly-table .ly-board-header {
+  background:linear-gradient(105deg,#04402f9e,#08473567 53%,#033d30a6),linear-gradient(#e7fff713,transparent);
+  -webkit-backdrop-filter:blur(24px) saturate(148%);
+  backdrop-filter:blur(24px) saturate(148%);
+  border-bottom:1px solid #dcfff62b;
+  box-shadow:0 3px 19px #053f2912,inset 0 1px 0 #f2fff71c;
+}
+.ly-table .ly-board-header::after {
+  height:1px;
+  background:linear-gradient(90deg,#ffffff06,#efffe577 17%,#f7ffe610 39%,#9effd459 78%,transparent);
+}
+.ly-table .ly-board-brand > svg {color:#d9ffb6;filter:drop-shadow(0 2px 5px #063c2f40)}
+.ly-table .ly-board-brand strong {
+  font-family:var(--ly-sans);letter-spacing:.055em;font-weight:650;
+  color:#fbfff9;text-shadow:0 1px 4px #04473029;
+}
+.ly-table .ly-board-mode {color:#d6fff0;letter-spacing:.08em}
+.ly-table .ly-board-commands .ly-command {
+  position:relative;isolation:isolate;
+  border:1px solid transparent;border-radius:13px;
+  color:#f3fff9;
+  transition:transform .17s var(--spring),background-color .14s ease,box-shadow .18s ease,border-color .17s ease;
+}
+.ly-table .ly-board-commands :is(.ly-call-policy,.ly-speed) {
+  background:linear-gradient(143deg,#ffffff20,#d4fff00a),#053b292d;
+  border-color:#eafff33d;
+  border-radius:99px;
+  box-shadow:inset 0 1px 0 #f4fff72e,0 2px 5px #032b2317;
+}
+.ly-table .ly-board-commands .ly-speed[data-tempo="fast"] {color:#dcff91}
+.ly-table .ly-board-commands .ly-speed[data-tempo="slow"] {color:#c3f6ff}
+.ly-table .ly-board-commands .ly-call-policy[aria-pressed="true"] {
+  color:#123820;background:#cbff9ce0;border-color:#e3ffb9;
+  box-shadow:inset 0 1px 0 #fff9,0 2px 8px #1757333b;
+}
+.ly-table .ly-call-policy[aria-pressed="true"]::after {box-shadow:0 1px 0 #f0ffb0}
+.ly-table .ly-command::before,.ly-table .ly-compass-inner::after {
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(ellipse 74px 62px at var(--shine-x,43%) var(--shine-y,0%),#ffffff3d,#c7ffed0f 63%,transparent);
+  opacity:0;transition:opacity .25s ease;
+}
+.ly-command:is(:hover,:focus-visible,:active)::before,
+.ly-compass-inner:is(:hover,:focus-visible,:active)::after {opacity:1}
+.ly-table .ly-board-commands .ly-command:is(:hover,:focus-visible) {
+  border-color:#f4fff891;
+  box-shadow:inset 0 1px 1px #fcffff33,0 3px 12px #00382924;
+}
+.ly-table .ly-board-commands .ly-command:active {transform:translateY(1px) scale(.93)}
+.ly-table .ly-current-play {color:#dbf9eb;font-weight:500;letter-spacing:.01em}
+.ly-current-play > b {color:#fff;font-weight:680}
+.ly-current-play > small {color:#ddfff0;border-color:#cfffe950}
+.ly-table .ly-seat .ly-seat-identity {
+  color:#f8fffc;
+  border:1px solid var(--pane-edge);
+  border-radius:clamp(15px,1.72vw,27px);
+  background:var(--frost),rgba(0,48,36,.51);
+  box-shadow:var(--pane-shadow);
+  -webkit-backdrop-filter:var(--pane-blur);backdrop-filter:var(--pane-blur);
+  transition:background-color .24s,border-color .2s,box-shadow .22s;
+}
+.ly-table .ly-seat-identity::after {
+  inset:0;opacity:1;border-radius:inherit;
+  background:linear-gradient(117deg,#fff2,transparent 29%,transparent 70%,#c6ffe511);
+}
+.ly-table .ly-seat:is(.ly-seat--current,.ly-seat--claiming) .ly-seat-identity {
+  border-color:#d9ffadbf;
+  background:linear-gradient(122deg,#caff9b4d,#81f8af0b 51%,#bbffeb22),#0046339e;
+  box-shadow:inset 0 1px 0 #f8ffe880,inset 0 -1px 0 #baffbe70,0 5px 20px #003b2440,0 0 18px #b9ff722e;
+}
+.ly-table .ly-seat-identity::before {
+  left:29%;width:42%;bottom:-1px;height:3px;border-radius:9px;
+  background:linear-gradient(90deg,#c7ff99b3,#f0ffc9,#afffaa);
+  box-shadow:0 0 7px #beff91b8,0 3px 13px #bcff8e61;
+}
+.ly-table .ly-seat-identity .ly-avatar {
+  color:#d1ffe7;outline:0;border:1px solid #defff7a6;
+  box-shadow:0 2px 5px #00241a30,inset 0 1px 3px #fff3;
+  background:linear-gradient(146deg,#a8eef540,#0155395e);
+}
+.ly-table .ly-seat-wind,.ly-table .ly-round span {
+  background:linear-gradient(151deg,#e8ffba 3%,#acff96 56%,#8af3c5);
+  color:#103f2d;
+  box-shadow:inset 0 1px 1px #f8fff9aa,inset 0 -1px 2px #52b88d55,0 2px 6px #082b2340;
+  border-color:#ecffd191;border-radius:32%;
+}
+.ly-table .ly-seat-meta {padding-inline:3px 5px}
+.ly-table .ly-seat--right .ly-seat-meta {padding-inline:5px 3px}
+.ly-table .ly-seat-name {color:#e5ffef;font-weight:550}
+.ly-table .ly-seat-name small {
+  color:#eafff2;border:1px solid #ebfff441;border-radius:5px;
+  background:#cefff521;
+}
+.ly-table .ly-seat-points {
+  color:white;font-family:var(--ly-sans);font-weight:660;letter-spacing:.015em;
+  text-shadow:0 1px 4px #002f1c45;
+}
+.ly-table .ly-riichi-badge {
+  color:white;border-radius:7px;rotate:0deg;
+  background:linear-gradient(135deg,#ff795c,#c03a39);
+  border-color:#ffceba8c;
+  box-shadow:inset 0 1px 1px #ffe5db80,0 1px 4px #4f201d4f;
+}
+/* The clear dial floats just above the river. Its bottom glint drains with
+   the wall, while the active side marker shows whose draw it is. */
+.ly-table .ly-compass {
+  --dial-radius:clamp(16px,1.75vw,27px);
+  color:#e6fff4;filter:none;
+}
+.ly-table .ly-compass::before {
+  inset:-4px;border-radius:calc(var(--dial-radius) + 4px);
+  border:1px solid #e1ffed50;
+  background:linear-gradient(128deg,#d6ffdd33,#b6ffe30a 41%,#0598740c 59%,#a2ffe92e);
+  box-shadow:inset 0 1px 3px #ebffe840,0 8px 23px -4px #002b2091,0 2px 5px #012d213b;
+}
+.ly-table .ly-compass::after {display:none}
+.ly-table .ly-compass-inner {
+  border:1px solid #eafff779;border-radius:var(--dial-radius);
+  background:
+    radial-gradient(ellipse 96% 96% at -10% -20%,#e4ffee46,transparent),
+    linear-gradient(152deg,#cfffef15,#00613d2b 52%,#1e9d7d45),
+    #013f3099;
+  box-shadow:inset 1px 1px 1px #f3fff65c,inset -1px -1px 1px #b8ffe645,inset 0 -3px 13px #8affc812;
+  -webkit-backdrop-filter:blur(13px) saturate(162%);
+  backdrop-filter:blur(13px) saturate(162%);
+  transition:scale .17s var(--spring),box-shadow .16s ease,border-color .16s;
+}
+.ly-table .ly-compass-inner::before {
+  content:"";position:absolute;height:2px;bottom:-1px;left:24%;width:52%;
+  background:linear-gradient(90deg,#7aecc7,#d2ffad);
+  transform-origin:0 50%;transform:scaleX(var(--wall,1));transition:transform .34s ease;
+  border-radius:6px;box-shadow:0 1px 9px #99ffe7ab;pointer-events:none;
+}
+.ly-table .ly-compass-inner[data-low-wall]::before {background:#ffb79b}
+.ly-table .ly-compass-inner:hover {border-color:#eaffecba}
+.ly-table .ly-compass-inner:active {scale:.968}
+.ly-table .ly-round,.ly-table .ly-live-count>strong {
+  color:#f7fffc;font-family:var(--ly-sans);font-weight:680;
+}
+.ly-table .ly-live-count>strong {letter-spacing:-.012em}
+.ly-table .ly-compass-inner[data-low-wall] .ly-live-count>strong {color:#ffd5bb}
+.ly-table .ly-live-count,.ly-table .ly-compass-footer,.ly-table .ly-dora>span:first-child {
+  color:#ddfff1;border-color:#dcffe336;font-weight:500;
+}
+.ly-table .ly-compass-footer i {border-radius:50%;background:#a0ffd4}
+.ly-table .ly-compass-footer span+span i {background:#ffac9d}
+.ly-table .ly-compass-inner .ly-dora::after {border-color:#e8fff3b5}
+.ly-table .ly-stage[data-actor] .ly-compass-turn {
+  pointer-events:none;
+  background:#edffcf;box-shadow:0 0 0 2px #126344bd,0 0 14px #acffbb;
+  border-radius:50%;color:#ceffa4;width:7px;height:7px;
+}
+.ly-table .ly-stage .ly-compass-turn::after {border-radius:50%;opacity:.55}
+.ly-table .ly-stage[data-actor="self"] .ly-compass-turn {background:#dbff74}
+.ly-table .ly-table-status {color:#fcfffd;text-shadow:0 1px 4px #022e25c2}
+.ly-table .ly-table-status small {color:#d2f3e6}
+.ly-table .ly-status-title i {border-radius:50%;background:#beffe0;box-shadow:0 0 5px #60ffbe82}
+.ly-table .ly-stage[data-actor="self"][data-stage="turn"] .ly-status-title i {
+  box-shadow:0 0 8px #dbff7ac4;background:#daff79
+}
+.ly-table .ly-seat--self .ly-hand-group::before {
+  background:radial-gradient(ellipse,#002719b0,#032c2191 54%,transparent 73%);
+}
+.ly-table .ly-hand-tile:is(.ly-playable:focus-visible,.ly-selected,.ly-in-call) > .ly-tile {
+  box-shadow:0 0 0 1px #f5ffd1,0 4px 4px #00392582,0 10px 13px #00170e8c,0 0 19px #c3ff754e;
+}
+@media(hover:hover) {
+  .ly-table .ly-hand-tile.ly-playable:hover > .ly-tile {
+    box-shadow:0 0 0 1px #f4ffda,0 3px 4px #073b2482,0 10px 13px #00170e8c,0 0 19px #c3ff754e;
+  }
+}
+.ly-table .ly-hand-tile.ly-lit-drag>.ly-tile {outline:1.5px solid #e3ff9c}
+.ly-table .ly-hand-tile.ly-riichi-candidate::after {
+  background:#ceff86;box-shadow:0 0 6px #b6ff7ae0;border-radius:6px;
+}
+.ly-table .ly-hand-tile.ly-riichi-candidate .ly-tile {
+  box-shadow:0 0 0 1px #ccff9680,0 1px 8px #adff8697,0 3px 6px #06201699;
+}
+.ly-table .ly-last-discard:not(.ly-river-called)>.ly-tile {
+  outline:1.4px solid #e2ffab;
+  box-shadow:0 0 0 1px #7dea84,0 0 12px #c4ff6bab,0 2px 5px #053022ab;
+}
+.ly-table .ly-last-marker {
+  background:#fb5641;border:1px solid #fff5e4;border-radius:50%;
+  box-shadow:0 1px 3px #6518186e,0 0 7px #ffb9928c;
+}
+.ly-table .ly-impact {
+  border-color:#c5ffe699;box-shadow:inset 0 0 9px #a2ffb649,0 0 8px #b7ff935e;
+}
+.ly-table .ly-impact i {border-radius:50%;background:#e4ffbc;box-shadow:0 0 3px #a5ffb1ca}
+.ly-table .ly-effect-body svg {stroke:#d3ffd0;filter:drop-shadow(0 0 5px #7affb8aa)}
+.ly-table .ly-effect-body span {
+  font-family:"STKaiti","Kaiti SC","Noto Serif CJK SC",serif;
+  border:1px solid #ffdacf96;border-radius:.35em;
+  color:#fff9f3;background:linear-gradient(155deg,#ff8264e6,#c4332df5 69%,#b83431e0);
+  box-shadow:0 7px 18px #003d2c5c,inset 0 1px 1px #fff9ea90,inset 0 -1px 1px #ffdcc354;
+  text-shadow:0 1px 2px #50231561;
+}
+.ly-table .ly-effect-body--gold span {
+  border-color:#e5ffbeab;color:#e2ffb7;
+  background:linear-gradient(141deg,#208d67f0,#01523be8);
+}
+@media (min-width:981px) and (min-height:681px) {
+  .ly-table .ly-stage .ly-seat-identity {padding:6px}
+  .ly-table .ly-compass-inner {padding-block:10px 9px}
+  .ly-table .ly-compass-footer {font-size:11px}
+  .ly-table .ly-dora>span:first-child {font-size:10px}
+}
+@media (max-width:1130px),(max-height:680px) {
+  .ly-table .ly-seat .ly-seat-meta {padding-inline:1px 2px}
+  .ly-table .ly-seat .ly-seat-identity {border-radius:15px}
+}
+@media (max-width:700px) and (orientation:portrait) {
+  .ly-table {background-size:118% 100%}
+  .ly-table .ly-board-header {padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
+  .ly-table .ly-stage::after {background:linear-gradient(transparent 67%,#002a1c97)}
+  .ly-table .ly-seat .ly-seat-identity {border-radius:13px}
+  .ly-table .ly-seat-name {font-size:11px}
+  .ly-table .ly-seat-name small {margin-left:3px}
+  .ly-table .ly-seat-points {font-size:12px;letter-spacing:0}
+  .ly-table .ly-seat--self .ly-seat-points {font-size:13px}
+  .ly-table .ly-compass {--dial-radius:16px}
+  .ly-table .ly-compass-inner {padding-inline:4px}
+}
+@media (max-height:530px) and (orientation:landscape) {
+  .ly-table .ly-compass {--dial-radius:12px}
+  .ly-table .ly-seat .ly-seat-identity {border-radius:12px}
+  .ly-table .ly-stage[data-actor] .ly-compass-turn {height:5px;width:5px}
+}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))) {
+  .ly-table .ly-board-header,.ly-table .ly-stage .ly-seat .ly-seat-identity,.ly-table .ly-compass-inner {background-color:#003e2dc9}
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+  .ly-table .ly-board-header,.ly-table .ly-stage .ly-seat .ly-seat-identity,.ly-table .ly-compass-inner {
+    background:#064636;backdrop-filter:none;-webkit-backdrop-filter:none;
+  }
+  .ly-table .ly-stage .ly-seat--current .ly-seat-identity {border-color:#deff82}
+  .ly-table .ly-table-gleam,.ly-table .ly-refraction {display:none}
+}

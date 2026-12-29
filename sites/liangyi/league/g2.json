@@ -1,0 +1,227 @@
+[
+  {
+    "id": 4,
+    "name": "青岚",
+    "noise": 4.02,
+    "pair": 3.25,
+    "near": 1.58,
+    "gap": 0.85,
+    "center": 0.44,
+    "honor": 0.5,
+    "dora": 1.68,
+    "defense": 0.62,
+    "call": 0.57,
+    "riichi": 0.61,
+    "kan": 0.67,
+    "mirror": 0.07,
+    "results": {
+      "candidates": [
+        {
+          "candidate": "a",
+          "weights": {
+            "noise": 4.02,
+            "pair": 3.25,
+            "near": 1.58,
+            "gap": 0.85,
+            "center": 0.44,
+            "honor": 0.5,
+            "dora": 1.68,
+            "defense": 0.62,
+            "call": 0.57,
+            "riichi": 0.61,
+            "kan": 0.67,
+            "mirror": 0.07
+          },
+          "finalNetPoints": 73500,
+          "meanRank": 2.2,
+          "firstPlaces": 5
+        },
+        {
+          "candidate": "b",
+          "weights": {
+            "noise": 4.09,
+            "pair": 3.18,
+            "near": 1.53,
+            "gap": 0.8,
+            "center": 0.4,
+            "honor": 0.46,
+            "dora": 1.62,
+            "defense": 0.67,
+            "call": 0.53,
+            "riichi": 0.64,
+            "kan": 0.63,
+            "mirror": 0.05
+          },
+          "finalNetPoints": -21700,
+          "meanRank": 2.6,
+          "firstPlaces": 1
+        }
+      ],
+      "selected": "a",
+      "selectedWeights": {
+        "noise": 4.02,
+        "pair": 3.25,
+        "near": 1.58,
+        "gap": 0.85,
+        "center": 0.44,
+        "honor": 0.5,
+        "dora": 1.68,
+        "defense": 0.62,
+        "call": 0.57,
+        "riichi": 0.61,
+        "kan": 0.67,
+        "mirror": 0.07
+      }
+    }
+  },
+  {
+    "id": 5,
+    "name": "白鹭",
+    "noise": 3.78,
+    "pair": 3.36,
+    "near": 1.61,
+    "gap": 0.8,
+    "center": 0.41,
+    "honor": 0.47,
+    "dora": 1.64,
+    "defense": 0.7,
+    "call": 0.54,
+    "riichi": 0.67,
+    "kan": 0.64,
+    "mirror": 0.06,
+    "results": {
+      "candidates": [
+        {
+          "candidate": "a",
+          "weights": {
+            "noise": 3.64,
+            "pair": 3.42,
+            "near": 1.68,
+            "gap": 0.84,
+            "center": 0.43,
+            "honor": 0.5,
+            "dora": 1.7,
+            "defense": 0.6,
+            "call": 0.57,
+            "riichi": 0.63,
+            "kan": 0.67,
+            "mirror": 0.07
+          },
+          "finalNetPoints": 31800,
+          "meanRank": 2.3,
+          "firstPlaces": 4
+        },
+        {
+          "candidate": "b",
+          "weights": {
+            "noise": 3.78,
+            "pair": 3.36,
+            "near": 1.61,
+            "gap": 0.8,
+            "center": 0.41,
+            "honor": 0.47,
+            "dora": 1.64,
+            "defense": 0.7,
+            "call": 0.54,
+            "riichi": 0.67,
+            "kan": 0.64,
+            "mirror": 0.06
+          },
+          "finalNetPoints": 88900,
+          "meanRank": 2,
+          "firstPlaces": 2
+        }
+      ],
+      "selected": "b",
+      "selectedWeights": {
+        "noise": 3.78,
+        "pair": 3.36,
+        "near": 1.61,
+        "gap": 0.8,
+        "center": 0.41,
+        "honor": 0.47,
+        "dora": 1.64,
+        "defense": 0.7,
+        "call": 0.54,
+        "riichi": 0.67,
+        "kan": 0.64,
+        "mirror": 0.06
+      }
+    }
+  },
+  {
+    "id": 6,
+    "name": "赤枫",
+    "noise": 3.62,
+    "pair": 3.23,
+    "near": 1.58,
+    "gap": 0.83,
+    "center": 0.44,
+    "honor": 0.57,
+    "dora": 1.54,
+    "defense": 0.72,
+    "call": 0.56,
+    "riichi": 0.61,
+    "kan": 0.67,
+    "mirror": 0.07,
+    "results": {
+      "candidates": [
+        {
+          "candidate": "a",
+          "weights": {
+            "noise": 3.62,
+            "pair": 3.23,
+            "near": 1.58,
+            "gap": 0.83,
+            "center": 0.44,
+            "honor": 0.57,
+            "dora": 1.54,
+            "defense": 0.72,
+            "call": 0.56,
+            "riichi": 0.61,
+            "kan": 0.67,
+            "mirror": 0.07
+          },
+          "finalNetPoints": 95600,
+          "meanRank": 2,
+          "firstPlaces": 4
+        },
+        {
+          "candidate": "b",
+          "weights": {
+            "noise": 3.82,
+            "pair": 3.27,
+            "near": 1.6,
+            "gap": 0.85,
+            "center": 0.43,
+            "honor": 0.53,
+            "dora": 1.58,
+            "defense": 0.82,
+            "call": 0.58,
+            "riichi": 0.68,
+            "kan": 0.69,
+            "mirror": 0.08
+          },
+          "finalNetPoints": 74600,
+          "meanRank": 2.2,
+          "firstPlaces": 4
+        }
+      ],
+      "selected": "a",
+      "selectedWeights": {
+        "noise": 3.62,
+        "pair": 3.23,
+        "near": 1.58,
+        "gap": 0.83,
+        "center": 0.44,
+        "honor": 0.57,
+        "dora": 1.54,
+        "defense": 0.72,
+        "call": 0.56,
+        "riichi": 0.61,
+        "kan": 0.67,
+        "mirror": 0.07
+      }
+    }
+  }
+]

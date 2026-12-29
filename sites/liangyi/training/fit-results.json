@@ -1,0 +1,705 @@
+{
+  "screenHands": 64,
+  "confirmHands": 96,
+  "selected": {
+    "1": {
+      "name": "value",
+      "weights": {
+        "progress": 6.4,
+        "acceptance": 1.55,
+        "shape": 0.31,
+        "value": 1.43,
+        "danger": 7.1,
+        "opening": 2.55,
+        "call": 1,
+        "riichi": 0.65,
+        "kan": 0.5
+      },
+      "objective": 677,
+      "points": 436,
+      "wins": 25,
+      "dealIns": 8,
+      "fit": 542
+    },
+    "2": {
+      "name": "reference",
+      "weights": {
+        "progress": 6.4,
+        "acceptance": 1.35,
+        "shape": 0.31,
+        "value": 1.1,
+        "danger": 7.1,
+        "opening": 2.25,
+        "call": 1,
+        "riichi": 0.75,
+        "kan": 0.5
+      },
+      "objective": 938,
+      "points": 282,
+      "wins": 28,
+      "dealIns": 8,
+      "fit": 1015
+    },
+    "3": {
+      "name": "value",
+      "weights": {
+        "progress": 6.4,
+        "acceptance": 1.55,
+        "shape": 0.31,
+        "value": 1.43,
+        "danger": 7.1,
+        "opening": 2.55,
+        "call": 1,
+        "riichi": 0.65,
+        "kan": 0.5
+      },
+      "objective": 11,
+      "points": 171,
+      "wins": 22,
+      "dealIns": 11,
+      "fit": 123
+    }
+  },
+  "reports": {
+    "1": {
+      "screen": [
+        {
+          "name": "caution",
+          "weights": {
+            "progress": 6.4,
+            "acceptance": 1.35,
+            "shape": 0.31,
+            "value": 1.1,
+            "danger": 8.8,
+            "opening": 2.65,
+            "call": 1,
+            "riichi": 0.65,
+            "kan": 0.5
+          },
+          "objective": 672,
+          "points": 497,
+          "wins": 14,
+          "dealIns": 7
+        },
+        {
+          "name": "balanced",
+          "weights": {
+            "progress": 6.1,
+            "acceptance": 1.6,
+            "shape": 0.31,
+            "value": 1.2,
+            "danger": 7.85,
+            "opening": 2.25,
+            "call": 1,
+            "riichi": 0.75,
+            "kan": 0.68
+          },
+          "objective": 347,
+          "points": 241,
+          "wins": 12,
+          "dealIns": 10
+        },
+        {
+          "name": "value",
+          "weights": {
+            "progress": 6.4,
+            "acceptance": 1.55,
+            "shape": 0.31,
+            "value": 1.43,
+            "danger": 7.1,
+            "opening": 2.55,
+            "call": 1,
+            "riichi": 0.65,
+            "kan": 0.5
+          },
+          "objective": 340,
+          "points": 234,
+          "wins": 12,
+          "dealIns": 10
+        },
+        {
+          "name": "acceptance",
+          "weights": {
+            "progress": 6,
+            "acceptance": 1.9,
+            "shape": 0.24,
+            "value": 1.1,
+            "danger": 7.1,
+            "opening": 2.25,
+            "call": 1,
+            "riichi": 0.75,
+            "kan": 0.5
+          },
+          "objective": 319,
+          "points": 191,
+          "wins": 12,
+          "dealIns": 8
+        },
+        {
+          "name": "initiative",
+          "weights": {
+            "progress": 7.1,
+            "acceptance": 1.52,
+            "shape": 0.31,
+            "value": 1.1,
+            "danger": 5.9,
+            "opening": 2.25,
+            "call": 1,
+            "riichi": 1.2,
+            "kan": 0.5
+          },
+          "objective": 315,
+          "points": 177,
+          "wins": 15,
+          "dealIns": 12
+        },
+        {
+          "name": "shape",
+          "weights": {
+            "progress": 6.3,
+            "acceptance": 1.62,
+            "shape": 0.48,
+            "value": 1,
+            "danger": 7.1,
+            "opening": 2.25,
+            "call": 1,
+            "riichi": 0.75,
+            "kan": 0.5
+          },
+          "objective": 144,
+          "points": 13,
+          "wins": 14,
+          "dealIns": 11
+        },
+        {
+          "name": "calls",
+          "weights": {
+            "progress": 6.8,
+            "acceptance": 1.35,
+            "shape": 0.31,
+            "value": 1.1,
+            "danger": 7.1,
+            "opening": 1.5,
+            "call": 1.34,
+            "riichi": 0.75,
+            "kan": 0.65
+          },
+          "objective": 34,
+          "points": -86,
+          "wins": 14,
+          "dealIns": 12
+        },
+        {
+          "name": "reference",
+          "weights": {
+            "progress": 6.4,
+            "acceptance": 1.35,
+            "shape": 0.31,
+            "value": 1.1,
+            "danger": 7.1,
+            "opening": 2.25,
+            "call": 1,
+            "riichi": 0.75,
+            "kan": 0.5
+          },
+          "objective": -10,
+          "points": -119,
+          "wins": 14,
+          "dealIns": 13
+        }
+      ],
+      "confirm": [
+        {
+          "name": "value",
+          "weights": {
+            "progress": 6.4,
+            "acceptance": 1.55,
+            "shape": 0.31,
+            "value": 1.43,
+            "danger": 7.1,
+            "opening": 2.55,
+            "call": 1,
+            "riichi": 0.65,
+            "kan": 0.5
+          },
+          "objective": 677,
+          "points": 436,
+          "wins": 25,
+          "dealIns": 8,
+          "fit": 542
+        },
+        {
+          "name": "reference",
+          "weights": {
+            "progress": 6.4,
+            "acceptance": 1.35,
+            "shape": 0.31,
+            "value": 1.1,
+            "danger": 7.1,
+            "opening": 2.25,
+            "call": 1,
+            "riichi": 0.75,
+            "kan": 0.5
+          },
+          "objective": 541,
+          "points": 314,
+          "wins": 25,
+          "dealIns": 10,
+          "fit": 321
+        },
+        {
+          "name": "balanced",
+          "weights": {
+            "progress": 6.1,
+            "acceptance": 1.6,
+            "shape": 0.31,
+            "value": 1.2,
+            "danger": 7.85,
+            "opening": 2.25,
+            "call": 1,
+            "riichi": 0.75,
+            "kan": 0.68
+          },
+          "objective": 298,
+          "points": 93,
+          "wins": 22,
+          "dealIns": 8,
+          "fit": 318
+        },
+        {
+          "name": "caution",
+          "weights": {
+            "progress": 6.4,
+            "acceptance": 1.35,
+            "shape": 0.31,
+            "value": 1.1,
+            "danger": 8.8,
+            "opening": 2.65,
+            "call": 1,
+            "riichi": 0.65,
+            "kan": 0.5
+          },
+          "objective": -202,
+          "points": -347,
+          "wins": 20,
+          "dealIns": 13,
+          "fit": 148
+        }
+      ]
+    },
+    "2": {
+      "screen": [
+        {
+          "name": "reference",
+          "weights": {
+            "progress": 6.4,
+            "acceptance": 1.35,
+            "shape": 0.31,
+            "value": 1.1,
+            "danger": 7.1,
+            "opening": 2.25,
+            "call": 1,
+            "riichi": 0.75,
+            "kan": 0.5
+          },
+          "objective": 1130,
+          "points": 566,
+          "wins": 17,
+          "dealIns": 11
+        },
+        {
+          "name": "calls",
+          "weights": {
+            "progress": 6.8,
+            "acceptance": 1.35,
+            "shape": 0.31,
+            "value": 1.1,
+            "danger": 7.1,
+            "opening": 1.5,
+            "call": 1.34,
+            "riichi": 0.75,
+            "kan": 0.65
+          },
+          "objective": 1083,
+          "points": 519,
+          "wins": 17,
+          "dealIns": 11
+        },
+        {
+          "name": "value",
+          "weights": {
+            "progress": 6.4,
+            "acceptance": 1.55,
+            "shape": 0.31,
+            "value": 1.43,
+            "danger": 7.1,
+            "opening": 2.55,
+            "call": 1,
+            "riichi": 0.65,
+            "kan": 0.5
+          },
+          "objective": 974,
+          "points": 447,
+          "wins": 16,
+          "dealIns": 11
+        },
+        {
+          "name": "acceptance",
+          "weights": {
+            "progress": 6,
+            "acceptance": 1.9,
+            "shape": 0.24,
+            "value": 1.1,
+            "danger": 7.1,
+            "opening": 2.25,
+            "call": 1,
+            "riichi": 0.75,
+            "kan": 0.5
+          },
+          "objective": 821,
+          "points": 283,
+          "wins": 16,
+          "dealIns": 9
+        },
+        {
+          "name": "balanced",
+          "weights": {
+            "progress": 6.1,
+            "acceptance": 1.6,
+            "shape": 0.31,
+            "value": 1.2,
+            "danger": 7.85,
+            "opening": 2.25,
+            "call": 1,
+            "riichi": 0.75,
+            "kan": 0.68
+          },
+          "objective": 766,
+          "points": 275,
+          "wins": 15,
+          "dealIns": 11
+        },
+        {
+          "name": "initiative",
+          "weights": {
+            "progress": 7.1,
+            "acceptance": 1.52,
+            "shape": 0.31,
+            "value": 1.1,
+            "danger": 5.9,
+            "opening": 2.25,
+            "call": 1,
+            "riichi": 1.2,
+            "kan": 0.5
+          },
+          "objective": 338,
+          "points": -105,
+          "wins": 14,
+          "dealIns": 13
+        },
+        {
+          "name": "caution",
+          "weights": {
+            "progress": 6.4,
+            "acceptance": 1.35,
+            "shape": 0.31,
+            "value": 1.1,
+            "danger": 8.8,
+            "opening": 2.65,
+            "call": 1,
+            "riichi": 0.65,
+            "kan": 0.5
+          },
+          "objective": 317,
+          "points": -95,
+          "wins": 13,
+          "dealIns": 12
+        },
+        {
+          "name": "shape",
+          "weights": {
+            "progress": 6.3,
+            "acceptance": 1.62,
+            "shape": 0.48,
+            "value": 1,
+            "danger": 7.1,
+            "opening": 2.25,
+            "call": 1,
+            "riichi": 0.75,
+            "kan": 0.5
+          },
+          "objective": 186,
+          "points": -262,
+          "wins": 14,
+          "dealIns": 12
+        }
+      ],
+      "confirm": [
+        {
+          "name": "reference",
+          "weights": {
+            "progress": 6.4,
+            "acceptance": 1.35,
+            "shape": 0.31,
+            "value": 1.1,
+            "danger": 7.1,
+            "opening": 2.25,
+            "call": 1,
+            "riichi": 0.75,
+            "kan": 0.5
+          },
+          "objective": 938,
+          "points": 282,
+          "wins": 28,
+          "dealIns": 8,
+          "fit": 1015
+        },
+        {
+          "name": "value",
+          "weights": {
+            "progress": 6.4,
+            "acceptance": 1.55,
+            "shape": 0.31,
+            "value": 1.43,
+            "danger": 7.1,
+            "opening": 2.55,
+            "call": 1,
+            "riichi": 0.65,
+            "kan": 0.5
+          },
+          "objective": 897,
+          "points": 265,
+          "wins": 27,
+          "dealIns": 8,
+          "fit": 928
+        },
+        {
+          "name": "calls",
+          "weights": {
+            "progress": 6.8,
+            "acceptance": 1.35,
+            "shape": 0.31,
+            "value": 1.1,
+            "danger": 7.1,
+            "opening": 1.5,
+            "call": 1.34,
+            "riichi": 0.75,
+            "kan": 0.65
+          },
+          "objective": 648,
+          "points": 44,
+          "wins": 26,
+          "dealIns": 9,
+          "fit": 822
+        }
+      ]
+    },
+    "3": {
+      "screen": [
+        {
+          "name": "reference",
+          "weights": {
+            "progress": 6.4,
+            "acceptance": 1.35,
+            "shape": 0.31,
+            "value": 1.1,
+            "danger": 7.1,
+            "opening": 2.25,
+            "call": 1,
+            "riichi": 0.75,
+            "kan": 0.5
+          },
+          "objective": 406,
+          "points": 559,
+          "wins": 14,
+          "dealIns": 7
+        },
+        {
+          "name": "value",
+          "weights": {
+            "progress": 6.4,
+            "acceptance": 1.55,
+            "shape": 0.31,
+            "value": 1.43,
+            "danger": 7.1,
+            "opening": 2.55,
+            "call": 1,
+            "riichi": 0.65,
+            "kan": 0.5
+          },
+          "objective": 291,
+          "points": 444,
+          "wins": 14,
+          "dealIns": 7
+        },
+        {
+          "name": "balanced",
+          "weights": {
+            "progress": 6.1,
+            "acceptance": 1.6,
+            "shape": 0.31,
+            "value": 1.2,
+            "danger": 7.85,
+            "opening": 2.25,
+            "call": 1,
+            "riichi": 0.75,
+            "kan": 0.68
+          },
+          "objective": 185,
+          "points": 338,
+          "wins": 14,
+          "dealIns": 7
+        },
+        {
+          "name": "shape",
+          "weights": {
+            "progress": 6.3,
+            "acceptance": 1.62,
+            "shape": 0.48,
+            "value": 1,
+            "danger": 7.1,
+            "opening": 2.25,
+            "call": 1,
+            "riichi": 0.75,
+            "kan": 0.5
+          },
+          "objective": 100,
+          "points": 275,
+          "wins": 16,
+          "dealIns": 8
+        },
+        {
+          "name": "acceptance",
+          "weights": {
+            "progress": 6,
+            "acceptance": 1.9,
+            "shape": 0.24,
+            "value": 1.1,
+            "danger": 7.1,
+            "opening": 2.25,
+            "call": 1,
+            "riichi": 0.75,
+            "kan": 0.5
+          },
+          "objective": 58,
+          "points": 263,
+          "wins": 13,
+          "dealIns": 8
+        },
+        {
+          "name": "calls",
+          "weights": {
+            "progress": 6.8,
+            "acceptance": 1.35,
+            "shape": 0.31,
+            "value": 1.1,
+            "danger": 7.1,
+            "opening": 1.5,
+            "call": 1.34,
+            "riichi": 0.75,
+            "kan": 0.65
+          },
+          "objective": 10,
+          "points": 173,
+          "wins": 13,
+          "dealIns": 7
+        },
+        {
+          "name": "initiative",
+          "weights": {
+            "progress": 7.1,
+            "acceptance": 1.52,
+            "shape": 0.31,
+            "value": 1.1,
+            "danger": 5.9,
+            "opening": 2.25,
+            "call": 1,
+            "riichi": 1.2,
+            "kan": 0.5
+          },
+          "objective": -70,
+          "points": 178,
+          "wins": 13,
+          "dealIns": 9
+        },
+        {
+          "name": "caution",
+          "weights": {
+            "progress": 6.4,
+            "acceptance": 1.35,
+            "shape": 0.31,
+            "value": 1.1,
+            "danger": 8.8,
+            "opening": 2.65,
+            "call": 1,
+            "riichi": 0.65,
+            "kan": 0.5
+          },
+          "objective": -175,
+          "points": 20,
+          "wins": 14,
+          "dealIns": 8
+        }
+      ],
+      "confirm": [
+        {
+          "name": "value",
+          "weights": {
+            "progress": 6.4,
+            "acceptance": 1.55,
+            "shape": 0.31,
+            "value": 1.43,
+            "danger": 7.1,
+            "opening": 2.55,
+            "call": 1,
+            "riichi": 0.65,
+            "kan": 0.5
+          },
+          "objective": 11,
+          "points": 171,
+          "wins": 22,
+          "dealIns": 11,
+          "fit": 123
+        },
+        {
+          "name": "reference",
+          "weights": {
+            "progress": 6.4,
+            "acceptance": 1.35,
+            "shape": 0.31,
+            "value": 1.1,
+            "danger": 7.1,
+            "opening": 2.25,
+            "call": 1,
+            "riichi": 0.75,
+            "kan": 0.5
+          },
+          "objective": -154,
+          "points": 20,
+          "wins": 20,
+          "dealIns": 11,
+          "fit": 70
+        },
+        {
+          "name": "balanced",
+          "weights": {
+            "progress": 6.1,
+            "acceptance": 1.6,
+            "shape": 0.31,
+            "value": 1.2,
+            "danger": 7.85,
+            "opening": 2.25,
+            "call": 1,
+            "riichi": 0.75,
+            "kan": 0.68
+          },
+          "objective": -109,
+          "points": 58,
+          "wins": 21,
+          "dealIns": 11,
+          "fit": 9
+        }
+      ]
+    }
+  }
+}

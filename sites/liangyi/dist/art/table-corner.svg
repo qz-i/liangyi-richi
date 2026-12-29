@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112" width="112" height="112">
+  <defs>
+    <linearGradient id="brass" x2=".6" y2=".75">
+      <stop stop-color="#856137"/><stop offset=".18" stop-color="#deb975"/>
+      <stop offset=".35" stop-color="#fff0b9"/><stop offset=".52" stop-color="#ad824a"/>
+      <stop offset=".75" stop-color="#ebc484"/><stop offset="1" stop-color="#835730"/>
+    </linearGradient>
+    <path id="cloud" d="M2 95V49Q2 41 9 41H12Q18 41 18 47T13 53Q9 53 9 50T12 48M16 92V72H21Q26 72 26 67Q26 63 22 63H13Q9 63 9 59V49M22 34V56H31V48H27V52M16 72V67H12V83H7V60M28 40Q38 40 38 47Q38 52 42 52Q47 52 47 48Q47 46 44 46M44 57Q34 57 34 65Q34 69 39 69Q43 69 43 65Q43 62 40 62"/>
+    <path id="stem" d="M12 108Q12 96 6 92Q11 92 12 85Q14 91 18 92Q12 96 12 108ZM30 70C28 77 27 80 20 84Q21 75 30 70ZM33 73Q34 82 24 89Q24 85 33 73ZM31 45Q30 40 36 34Q37 42 31 45Z"/>
+    <path id="petal" d="M0-1C-11-7-4-13 0-18C4-13 11-7 0-1ZM0-4Q4-10 0-12Q-4-10 0-4Z" fill-rule="evenodd"/>
+  </defs>
+  <path d="M2 59V27Q2 2 27 2H59L51 6H31Q9 8 6 30V51Z" fill="url(#brass)"/>
+  <path d="M9 35V26Q9 9 26 9H35L42 16H55L51 20L37 20L33 32L20 37V51L16 55V42Z" fill="#521f18" opacity=".92"/>
+  <g stroke="url(#brass)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <path d="M9 34V26Q9 9 26 9H34M9 34L16 41M34 9L41 16M52 55Q43 55 42 61M55 52Q55 43 61 42"/>
+    <use href="#cloud"/><use href="#cloud" transform="matrix(0 1 1 0 0 0)"/>
+  </g>
+  <g fill="url(#brass)">
+    <use href="#stem"/><use href="#stem" transform="matrix(0 1 1 0 0 0)"/>
+    <g transform="translate(24 24) scale(.8)">
+      <use href="#petal"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(-90)"/>
+      <circle r="2.2"/>
+      <path d="M-9-12l3 3-3 3-3-3Zm18 0 3 3-3 3-3-3Zm0 18 3 3-3 3-3-3Zm-18 0 3 3-3 3-3-3Z"/>
+    </g>
+    <path d="M51 59Q63 57 71 71Q57 64 51 59M56 59l3-3 3 3-3 3Z"/>
+  </g>
+</svg>

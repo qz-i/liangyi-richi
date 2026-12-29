@@ -1,0 +1,473 @@
+[
+  {
+    "id": 19,
+    "name": "澄江",
+    "noise": 0.35,
+    "pair": 2.42,
+    "near": 1.54,
+    "gap": 0.76,
+    "center": 0.46,
+    "honor": 0.38,
+    "dora": 1.25,
+    "defense": 2.25,
+    "call": 0.48,
+    "riichi": 0.97,
+    "kan": 0.6,
+    "mirror": 0.05,
+    "advance": 1.6,
+    "outs": 0.21,
+    "smart": 0.3,
+    "results": {
+      "candidates": [
+        {
+          "weights": {
+            "noise": 0.35,
+            "pair": 2.42,
+            "near": 1.54,
+            "gap": 0.76,
+            "center": 0.46,
+            "honor": 0.38,
+            "dora": 1.25,
+            "defense": 2.25,
+            "call": 0.48,
+            "riichi": 0.97,
+            "kan": 0.6,
+            "mirror": 0.05,
+            "advance": 1.6,
+            "outs": 0.21,
+            "smart": 0.3
+          },
+          "blocks": 2,
+          "seed": 34700000,
+          "pointsByTen": [
+            30700.0,
+            41200.0
+          ],
+          "finalNetPoints": 71900.0,
+          "perTen": 35950.0,
+          "meanRank": 2.2,
+          "pt": 181.9
+        },
+        {
+          "weights": {
+            "noise": 0.35,
+            "pair": 2.42,
+            "near": 1.54,
+            "gap": 0.76,
+            "center": 0.46,
+            "honor": 0.38,
+            "dora": 1.25,
+            "defense": 2.6,
+            "call": 0.48,
+            "riichi": 0.97,
+            "kan": 0.6,
+            "mirror": 0.05,
+            "advance": 2.6,
+            "outs": 0.35,
+            "smart": 0.3
+          },
+          "blocks": 2,
+          "seed": 34700000,
+          "pointsByTen": [
+            -29400.0,
+            42400.0
+          ],
+          "finalNetPoints": 13000.0,
+          "perTen": 6500.0,
+          "meanRank": 2.35,
+          "pt": 63.0
+        },
+        {
+          "weights": {
+            "noise": 0.35,
+            "pair": 2.42,
+            "near": 1.54,
+            "gap": 0.76,
+            "center": 0.46,
+            "honor": 0.38,
+            "dora": 1.25,
+            "defense": 3.0,
+            "call": 0.48,
+            "riichi": 0.97,
+            "kan": 0.6,
+            "mirror": 0.05,
+            "advance": 3.7,
+            "outs": 0.47,
+            "smart": 0.3
+          },
+          "blocks": 2,
+          "seed": 34700000,
+          "pointsByTen": [
+            -33300.0,
+            49700.0
+          ],
+          "finalNetPoints": 16400.0,
+          "perTen": 8200.0,
+          "meanRank": 2.3,
+          "pt": 76.4
+        },
+        {
+          "weights": {
+            "noise": 0.35,
+            "pair": 2.42,
+            "near": 1.54,
+            "gap": 0.76,
+            "center": 0.46,
+            "honor": 0.38,
+            "dora": 1.25,
+            "defense": 3.45,
+            "call": 0.48,
+            "riichi": 0.97,
+            "kan": 0.6,
+            "mirror": 0.05,
+            "advance": 4.5,
+            "outs": 0.6,
+            "smart": 0.3
+          },
+          "blocks": 2,
+          "seed": 34700000,
+          "pointsByTen": [
+            -14500.0,
+            48300.0
+          ],
+          "finalNetPoints": 33800.0,
+          "perTen": 16900.0,
+          "meanRank": 2.4,
+          "pt": 83.8
+        }
+      ],
+      "selected": 0,
+      "selectedWeights": {
+        "noise": 0.35,
+        "pair": 2.42,
+        "near": 1.54,
+        "gap": 0.76,
+        "center": 0.46,
+        "honor": 0.38,
+        "dora": 1.25,
+        "defense": 2.25,
+        "call": 0.48,
+        "riichi": 0.97,
+        "kan": 0.6,
+        "mirror": 0.05,
+        "advance": 1.6,
+        "outs": 0.21,
+        "smart": 0.3
+      }
+    }
+  },
+  {
+    "id": 20,
+    "name": "听竹",
+    "noise": 0.44999999999999996,
+    "pair": 2.58,
+    "near": 1.6,
+    "gap": 0.81,
+    "center": 0.42,
+    "honor": 0.35,
+    "dora": 1.25,
+    "defense": 2.6,
+    "call": 0.5449999999999999,
+    "riichi": 0.97,
+    "kan": 0.62,
+    "mirror": 0.06,
+    "advance": 2.6,
+    "outs": 0.35,
+    "smart": 0.3,
+    "results": {
+      "candidates": [
+        {
+          "weights": {
+            "noise": 0.44999999999999996,
+            "pair": 2.58,
+            "near": 1.6,
+            "gap": 0.81,
+            "center": 0.42,
+            "honor": 0.35,
+            "dora": 1.25,
+            "defense": 2.25,
+            "call": 0.5449999999999999,
+            "riichi": 0.97,
+            "kan": 0.62,
+            "mirror": 0.06,
+            "advance": 1.6,
+            "outs": 0.21,
+            "smart": 0.3
+          },
+          "blocks": 2,
+          "seed": 34712340,
+          "pointsByTen": [
+            70900.0,
+            80600.0
+          ],
+          "finalNetPoints": 151500.0,
+          "perTen": 75750.0,
+          "meanRank": 2.25,
+          "pt": 301.5
+        },
+        {
+          "weights": {
+            "noise": 0.44999999999999996,
+            "pair": 2.58,
+            "near": 1.6,
+            "gap": 0.81,
+            "center": 0.42,
+            "honor": 0.35,
+            "dora": 1.25,
+            "defense": 2.6,
+            "call": 0.5449999999999999,
+            "riichi": 0.97,
+            "kan": 0.62,
+            "mirror": 0.06,
+            "advance": 2.6,
+            "outs": 0.35,
+            "smart": 0.3
+          },
+          "blocks": 2,
+          "seed": 34712340,
+          "pointsByTen": [
+            154300.0,
+            87100.0
+          ],
+          "finalNetPoints": 241400.0,
+          "perTen": 120700.0,
+          "meanRank": 1.85,
+          "pt": 501.4
+        },
+        {
+          "weights": {
+            "noise": 0.44999999999999996,
+            "pair": 2.58,
+            "near": 1.6,
+            "gap": 0.81,
+            "center": 0.42,
+            "honor": 0.35,
+            "dora": 1.25,
+            "defense": 3.0,
+            "call": 0.5449999999999999,
+            "riichi": 0.97,
+            "kan": 0.62,
+            "mirror": 0.06,
+            "advance": 3.7,
+            "outs": 0.47,
+            "smart": 0.3
+          },
+          "blocks": 2,
+          "seed": 34712340,
+          "pointsByTen": [
+            132100.0,
+            91600.0
+          ],
+          "finalNetPoints": 223700.0,
+          "perTen": 111850.0,
+          "meanRank": 1.95,
+          "pt": 473.7
+        },
+        {
+          "weights": {
+            "noise": 0.44999999999999996,
+            "pair": 2.58,
+            "near": 1.6,
+            "gap": 0.81,
+            "center": 0.42,
+            "honor": 0.35,
+            "dora": 1.25,
+            "defense": 3.45,
+            "call": 0.5449999999999999,
+            "riichi": 0.97,
+            "kan": 0.62,
+            "mirror": 0.06,
+            "advance": 4.5,
+            "outs": 0.6,
+            "smart": 0.3
+          },
+          "blocks": 2,
+          "seed": 34712340,
+          "pointsByTen": [
+            141200.0,
+            91600.0
+          ],
+          "finalNetPoints": 232800.0,
+          "perTen": 116400.0,
+          "meanRank": 1.9,
+          "pt": 502.8
+        }
+      ],
+      "selected": 1,
+      "selectedWeights": {
+        "noise": 0.44999999999999996,
+        "pair": 2.58,
+        "near": 1.6,
+        "gap": 0.81,
+        "center": 0.42,
+        "honor": 0.35,
+        "dora": 1.25,
+        "defense": 2.6,
+        "call": 0.5449999999999999,
+        "riichi": 0.97,
+        "kan": 0.62,
+        "mirror": 0.06,
+        "advance": 2.6,
+        "outs": 0.35,
+        "smart": 0.3
+      }
+    }
+  },
+  {
+    "id": 21,
+    "name": "流光",
+    "noise": 0.55,
+    "pair": 2.75,
+    "near": 1.58,
+    "gap": 0.78,
+    "center": 0.5,
+    "honor": 0.29,
+    "dora": 1.25,
+    "defense": 2.25,
+    "call": 0.61,
+    "riichi": 0.97,
+    "kan": 0.55,
+    "mirror": 0.03,
+    "advance": 1.6,
+    "outs": 0.21,
+    "smart": 0.3,
+    "results": {
+      "candidates": [
+        {
+          "weights": {
+            "noise": 0.55,
+            "pair": 2.75,
+            "near": 1.58,
+            "gap": 0.78,
+            "center": 0.5,
+            "honor": 0.29,
+            "dora": 1.25,
+            "defense": 2.25,
+            "call": 0.61,
+            "riichi": 0.97,
+            "kan": 0.55,
+            "mirror": 0.03,
+            "advance": 1.6,
+            "outs": 0.21,
+            "smart": 0.3
+          },
+          "blocks": 2,
+          "seed": 34724680,
+          "pointsByTen": [
+            77400.0,
+            -19100.0
+          ],
+          "finalNetPoints": 58300.0,
+          "perTen": 29150.0,
+          "meanRank": 2.3,
+          "pt": 148.3
+        },
+        {
+          "weights": {
+            "noise": 0.55,
+            "pair": 2.75,
+            "near": 1.58,
+            "gap": 0.78,
+            "center": 0.5,
+            "honor": 0.29,
+            "dora": 1.25,
+            "defense": 2.6,
+            "call": 0.61,
+            "riichi": 0.97,
+            "kan": 0.55,
+            "mirror": 0.03,
+            "advance": 2.6,
+            "outs": 0.35,
+            "smart": 0.3
+          },
+          "blocks": 2,
+          "seed": 34724680,
+          "pointsByTen": [
+            65900.0,
+            -64500.0
+          ],
+          "finalNetPoints": 1400.0,
+          "perTen": 700.0,
+          "meanRank": 2.25,
+          "pt": 101.4
+        },
+        {
+          "weights": {
+            "noise": 0.55,
+            "pair": 2.75,
+            "near": 1.58,
+            "gap": 0.78,
+            "center": 0.5,
+            "honor": 0.29,
+            "dora": 1.25,
+            "defense": 3.0,
+            "call": 0.61,
+            "riichi": 0.97,
+            "kan": 0.55,
+            "mirror": 0.03,
+            "advance": 3.7,
+            "outs": 0.47,
+            "smart": 0.3
+          },
+          "blocks": 2,
+          "seed": 34724680,
+          "pointsByTen": [
+            47700.0,
+            -66800.0
+          ],
+          "finalNetPoints": -19100.0,
+          "perTen": -9550.0,
+          "meanRank": 2.25,
+          "pt": 100.9
+        },
+        {
+          "weights": {
+            "noise": 0.55,
+            "pair": 2.75,
+            "near": 1.58,
+            "gap": 0.78,
+            "center": 0.5,
+            "honor": 0.29,
+            "dora": 1.25,
+            "defense": 3.45,
+            "call": 0.61,
+            "riichi": 0.97,
+            "kan": 0.55,
+            "mirror": 0.03,
+            "advance": 4.5,
+            "outs": 0.6,
+            "smart": 0.3
+          },
+          "blocks": 2,
+          "seed": 34724680,
+          "pointsByTen": [
+            45000.0,
+            -69400.0
+          ],
+          "finalNetPoints": -24400.0,
+          "perTen": -12200.0,
+          "meanRank": 2.4,
+          "pt": 25.6
+        }
+      ],
+      "selected": 0,
+      "selectedWeights": {
+        "noise": 0.55,
+        "pair": 2.75,
+        "near": 1.58,
+        "gap": 0.78,
+        "center": 0.5,
+        "honor": 0.29,
+        "dora": 1.25,
+        "defense": 2.25,
+        "call": 0.61,
+        "riichi": 0.97,
+        "kan": 0.55,
+        "mirror": 0.03,
+        "advance": 1.6,
+        "outs": 0.21,
+        "smart": 0.3
+      }
+    }
+  }
+]

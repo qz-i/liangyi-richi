@@ -1,0 +1,437 @@
+/* All selectors live below a mounted game. No page-wide theme or filter.
+   The cloth doubles as a static fallback without WebGL or with motion off. */
+.ly-table .ly-palette-backing {
+  position:absolute; inset:0; z-index:-2; pointer-events:none;
+  background:inherit;
+}
+.ly-table .ly-palette-backing[hidden],
+.ly-table .ly-palette-layer[hidden],
+.ly-table .ly-palette-panel[hidden] { display:none }
+.ly-table .ly-refraction[data-ready] ~ .ly-palette-backing {
+  visibility:hidden; transition:visibility 0s .56s;
+}
+
+/* The floating library has its own neutral white point so the samples
+   always read the same, even over very saturated colours. */
+.ly-table .ly-palette-layer {
+  position:absolute; z-index:4; inset:0;
+  display:flex; align-items:flex-start; justify-content:flex-end;
+  padding:10px max(14px,2.6vw,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+}
+.ly-table .ly-palette-panel {
+  color-scheme:light;
+  position:relative; display:flex; flex-direction:column;
+  width:min(382px,100%); max-height:100%; min-height:0;
+  padding:13px 14px 12px;
+  border-radius:26px; border:1px solid #ffffffc9;
+  color:#172934;
+  background:
+    radial-gradient(ellipse 110% 64% at 26% -20%,white,#ffffff14 85%),
+    linear-gradient(135deg,#f6fcfff2,#f6fbfff0 46%,#eef5fad9);
+  box-shadow:inset 0 2px 2px #fffffff5,inset 0 -1px 2px #fff9,0 0 0 1px #1c324112,0 6px 14px -7px #10283742,0 22px 68px -14px #07142163;
+  -webkit-backdrop-filter:blur(32px) saturate(125%); backdrop-filter:blur(32px) saturate(125%);
+  font:500 13px/1.4 var(--ly-sans); -webkit-font-smoothing:antialiased;
+  transform-origin:70% 0;
+  animation:ly-palette-enter .19s var(--spring);
+}
+@keyframes ly-palette-enter {
+  from {opacity:0;transform:translateY(-7px) scale(.96)}
+  to {opacity:1;transform:translateY(0) scale(1)}
+}
+.ly-table .ly-palette-panel button {
+  appearance:none; margin:0; padding:0; border:0; border-radius:12px;
+  color:inherit; background:none; font:inherit; touch-action:manipulation;
+  transition:background-color .16s,color .16s,transform .16s var(--spring);
+}
+.ly-table .ly-palette-panel button:focus-visible,
+.ly-table .ly-palette-panel input:focus-visible {
+  outline:2px solid #145a79; outline-offset:1px;
+}
+.ly-table .ly-palette-title {
+  flex:none; display:flex; align-items:center; gap:9px; padding:0 0 9px 6px;
+}
+.ly-table .ly-palette-title strong {font-size:17px; letter-spacing:.025em; font-weight:700}
+.ly-table .ly-palette-current {
+  display:flex; align-items:center; gap:6px; color:#425764;
+  font-size:12px; font-weight:580;
+}
+.ly-table .ly-palette-current::before {
+  content:""; height:12px; width:1px; margin-right:4px; background:#27435c3d;
+}
+.ly-table .ly-palette-title .ly-palette-close {
+  margin-left:auto; display:grid; place-items:center;
+  width:33px; height:33px; border-radius:50%; background:#29435a0c;
+}
+.ly-table .ly-palette-close svg {width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.ly-table .ly-palette-grid {
+  display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px 3px;
+  padding:4px 1px 6px; margin:0 -2px; min-height:0; overflow:auto;
+  overscroll-behavior:contain; touch-action:pan-y; scrollbar-width:thin;
+}
+.ly-table .ly-palette-grid button {
+  display:flex; flex-direction:column; align-items:center; gap:5px;
+  padding:5px 0 4px; color:#314555; font-size:12px; white-space:nowrap;
+}
+.ly-table .ly-palette-grid button:focus-visible {outline-offset:-2px}
+.ly-table .ly-palette-grid i {
+  flex:none; position:relative; display:grid; place-items:center;
+  width:78%; max-width:43px; height:34px; border-radius:11px;
+  background:
+    radial-gradient(ellipse 112% 92% at 72% -36%,transparent 56%,#ffffff63 59%,#ffffff1f 67%,transparent 81%),
+    radial-gradient(ellipse 130% 86% at 22% 129%,transparent 55%,#ffffff42 57%,transparent 75%),
+    linear-gradient(138deg,var(--sw-rim) -14%,var(--sw-light) 15%,var(--sw-base) 48%,var(--sw-shadow) 123%);
+  box-shadow:inset 0 1px 0 #ffffff9c,inset 0 0 0 1px #13243820,0 1px 2px #10294226,0 2px 4px -2px #172b3e1a;
+  transition:transform .18s var(--spring);
+}
+.ly-table .ly-palette-grid i::after {
+  content:""; position:absolute; inset:-3px; border-radius:14px; border:2px solid #233e53;
+  opacity:0; transition:opacity .12s;
+}
+.ly-table .ly-palette-grid svg {
+  height:20px; width:20px; stroke:var(--sw-ink); stroke-linecap:round; stroke-linejoin:round;
+  stroke-width:2.5; fill:none; opacity:0; transform:scale(.66); transition:transform .2s var(--spring),opacity .11s;
+}
+.ly-table .ly-palette-grid [aria-checked=true] {color:#0a202e; font-weight:730}
+.ly-table .ly-palette-grid [aria-checked=true] i::after,
+.ly-table .ly-palette-grid [aria-checked=true] svg {opacity:1; transform:scale(1)}
+.ly-table .ly-palette-custom {
+  display:flex; align-items:center; gap:6px; flex:none; min-width:0;
+  padding:11px 3px 0; margin-top:5px; border-top:1px solid #263c501d;
+}
+.ly-table .ly-palette-custom label {
+  position:relative; flex:none; width:32px; height:32px; border-radius:50%;
+  background:conic-gradient(#ef7778,#f5d46a,#82daa3,#6dc8f6,#b592ed,#ef7778);
+  box-shadow:inset 0 0 0 1px #0815190c;
+}
+.ly-table .ly-palette-custom label::before {
+  content:""; position:absolute; inset:4px; border-radius:inherit; pointer-events:none;
+  background:var(--picked); border:2px solid white; box-shadow:0 1px 2px #0914213d;
+}
+.ly-table .ly-palette-custom input[type=color] {
+  position:absolute; inset:0; opacity:0; width:100%; height:100%; cursor:pointer; padding:0;
+}
+.ly-table .ly-palette-custom label:focus-within {outline:2px solid #145a79; outline-offset:2px}
+.ly-table .ly-palette-custom input[type=text] {
+  appearance:none; background:#ffffff8c; border:1px solid #29475d2b; border-radius:9px;
+  font:500 13px/1.2 ui-monospace,Consolas,monospace; letter-spacing:.02em;
+  color:#264054; height:32px; width:84px; min-width:0; text-align:center; text-transform:uppercase;
+}
+.ly-table .ly-palette-custom button {
+  padding:8px 5px; color:#294459; font-size:13px; flex:none; border-radius:9px; white-space:nowrap;
+}
+.ly-table .ly-palette-custom .ly-palette-recall[aria-pressed=true] {font-weight:720; color:#132b3d}
+.ly-table .ly-palette-custom .ly-palette-reset {margin-left:auto; font-size:12px; color:#455d6e; padding-inline:8px}
+@media (hover:hover) {
+  .ly-table .ly-palette-panel button:hover {background-color:#1a3b5510}
+  .ly-table .ly-palette-grid button:hover i {transform:translateY(-2px) scale(1.04)}
+}
+.ly-table .ly-palette-panel button:active {transform:scale(.94)}
+.ly-table .ly-board-commands [data-command=palette][aria-expanded=true] {
+  background-color:#ffffff24; border-color:#ffffff63; box-shadow:inset 0 1px 1px #fff4;
+}
+@media (min-width:931px) and (max-width:1260px) {
+  .ly-table .ly-board-commands {gap:4px}
+  .ly-table .ly-current-play {left:40%}
+  .ly-table .ly-current-play small {display:none}
+}
+@media (min-width:661px) and (max-width:800px) {
+  .ly-table .ly-current-play {left:38%;gap:4px}
+  .ly-table .ly-current-play small {display:none}
+}
+@media (max-width:660px) {
+  .ly-table .ly-palette-layer {padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right));padding-top:6px}
+  .ly-table .ly-palette-panel {padding:10px 11px; border-radius:22px}
+  .ly-table .ly-palette-custom input[type=text] {font-size:16px;width:92px}
+  .ly-table .ly-palette-grid {gap:3px 1px}
+}
+@media (max-width:390px) {
+  .ly-table .ly-board-commands .ly-command {padding-inline:4px;min-width:32px}
+  .ly-table .ly-board-commands {gap:1px}
+}
+@media (max-width:355px) {
+  .ly-table .ly-palette-custom {gap:3px}
+  .ly-table .ly-palette-custom button {padding-inline:3px}
+  .ly-table .ly-palette-custom .ly-palette-reset {padding-inline:3px}
+  .ly-table .ly-board-brand {display:none}
+}
+@media (max-height:575px) {
+  .ly-table .ly-palette-layer {padding-block:5px max(5px,env(safe-area-inset-bottom))}
+  .ly-table .ly-palette-panel {width:min(454px,100%);padding:7px 10px; border-radius:18px}
+  .ly-table .ly-palette-title {padding-bottom:3px}
+  .ly-table .ly-palette-title strong {font-size:15px}
+  .ly-table .ly-palette-grid {gap:3px 2px;padding-block:4px}
+  .ly-table .ly-palette-grid button {flex-direction:row; justify-content:center; gap:6px; font-size:11px; padding:7px 0}
+  .ly-table .ly-palette-grid i {width:clamp(18px,3.1vw,27px); height:24px; border-radius:8px}
+  .ly-table .ly-palette-grid i::after {border-radius:10px}
+  .ly-table .ly-palette-custom {padding-top:5px; margin-top:2px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .ly-table .ly-palette-panel,.ly-table .ly-palette-panel * {animation:none;transition:none}
+}
+.ly-table.ly-reduced-motion .ly-palette-panel,.ly-table.ly-reduced-motion .ly-palette-panel * {animation:none;transition:none}
+
+/* A fixed, readable foreground on each shade of glass. In particular, the
+   white table uses ink for all small numerals, even during a colour change. */
+.ly-table[data-tone] {
+  --ly-cream:var(--pt-ink); --ly-muted:var(--pt-quiet);
+  --ly-gold:var(--pt-focus); --ly-gold-dim:var(--pt-quiet); --ly-jade:var(--pt-focus);
+  --glow:var(--pt-accent);
+  --pt-line:color-mix(in srgb,var(--pt-ink) 18%,transparent);
+  --pt-wash:color-mix(in srgb,var(--pt-ink) 8%,transparent);
+  --pt-highlight:color-mix(in srgb,var(--pt-accent) 36%,transparent);
+  --pt-bloom:color-mix(in srgb,var(--pt-accent) 18%,transparent);
+  --pt-ground:color-mix(in srgb,var(--pt-pool) 68%,transparent);
+  --pt-shadow:color-mix(in srgb,var(--pt-dark) 28%,transparent);
+  --pt-occlusion:color-mix(in srgb,var(--pt-dark) 60%,transparent);
+  --pt-frost:linear-gradient(145deg,#ffffff2e,#ffffff04 41%,transparent 70%,#ffffff14);
+  --pt-glass:var(--pt-frost),var(--pt-ground);
+  --pt-ring:#ffffff65;
+  --pt-raise:inset 0 1px 1px #fff5,inset 0 -1px 1px #ffffff26,0 3px 6px -3px var(--pt-shadow),0 12px 23px -9px var(--pt-shadow);
+  --pt-button:linear-gradient(148deg,color-mix(in srgb,var(--pt-badge),white 30%),var(--pt-badge) 48%,var(--pt-tint));
+  --pt-fade:color-mix(in srgb,var(--pt-pool) 83%,transparent);
+  --pt-alert:#ffd5bb;
+  --pt-text-shadow:0 1px 4px var(--pt-occlusion);
+  color:var(--pt-ink);
+}
+.ly-table[data-tone=light] {
+  color-scheme:light;
+  --pt-ground:color-mix(in srgb,var(--pt-pool) 46%,transparent);
+  --pt-frost:linear-gradient(142deg,#ffffffa6,#ffffff2e 45%,#ffffff14 64%,#ffffff5c);
+  --pt-ring:#ffffffdc;
+  --pt-shadow:color-mix(in srgb,var(--pt-dark) 17%,transparent);
+  --pt-occlusion:color-mix(in srgb,var(--pt-dark) 30%,transparent);
+  --pt-raise:inset 0 1px 2px #fffe,inset 0 -1px 1px #fffa,0 0 0 1px #19334d0c,0 2px 5px -3px var(--pt-shadow),0 11px 23px -9px var(--pt-shadow);
+  --pt-button:linear-gradient(144deg,#ffffffc2,var(--pt-badge) 62%,var(--pt-base));
+  --pt-fade:color-mix(in srgb,var(--pt-pool) 90%,transparent);
+  --pt-alert:#982e21;
+  --pt-text-shadow:0 1px 2px #ffffff91;
+}
+.ly-table[data-tone] .ly-stage::before {
+  background:radial-gradient(ellipse 52% 44% at 10% -9%,color-mix(in srgb,var(--pt-rim) 23%,transparent),transparent),
+    radial-gradient(ellipse 55% 75% at 102% 28%,color-mix(in srgb,var(--pt-light) 21%,transparent),transparent);
+}
+.ly-table[data-tone] .ly-stage::after {
+  background:linear-gradient(to top,var(--pt-fade),color-mix(in srgb,var(--pt-pool) 21%,transparent) 10%,transparent 26%),
+    radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--pt-shade) 8%,transparent),transparent 71%);
+}
+.ly-table[data-tone] .ly-felt {
+  background:radial-gradient(ellipse 43% 37% at 50% var(--middle),color-mix(in srgb,var(--pt-shade) 13%,transparent),transparent);
+}
+.ly-table[data-tone] .ly-table-gleam {background:radial-gradient(ellipse,#ffffff1c,#ffffff0a 42%,transparent 71%)}
+/* Only the high window above the two tiles in the book illustration. The
+   playing field is left clear, including on tall portrait displays. */
+.ly-table[data-palette=moon] .ly-stage::before {
+  background:url('../art/daylight.webp') left top / 100% 242% no-repeat;
+  mask-image:linear-gradient(114deg,#0009,transparent 52%);
+  -webkit-mask-image:linear-gradient(114deg,#0009,transparent 52%);
+}
+.ly-table[data-palette=moon] .ly-felt {
+  background:
+    linear-gradient(142deg,transparent 0 13%,#fff9d44a 16%,#fff6 18%,#f9cbec21 19.5%,#8bcfff31 20%,transparent 23%),
+    radial-gradient(ellipse 61% 61% at 0% 101%,#fff3d580,transparent 77%),
+    radial-gradient(ellipse 48% 61% at 100% 81%,#68d9b141,transparent 73%),
+    radial-gradient(ellipse 34% 51% at 62% -5%,#ffffff69,transparent);
+}
+.ly-table[data-tone] .ly-board-header {
+  background:linear-gradient(108deg,var(--pt-ground),color-mix(in srgb,var(--pt-pool) 47%,transparent) 45%,var(--pt-ground)),
+    linear-gradient(to bottom,#ffffff1a,transparent);
+  border-color:var(--pt-line); box-shadow:0 4px 19px -9px var(--pt-shadow),inset 0 1px 0 #ffffff29;
+}
+.ly-table[data-tone=light] .ly-board-header {
+  background:linear-gradient(115deg,#ffffffa3,#ffffff33 46%,#ffffff94);
+  border-color:#ffffffce;
+}
+.ly-table[data-tone] .ly-board-header::after {background:linear-gradient(90deg,transparent,#ffffff85 18%,transparent 52%,#fff7 77%,transparent)}
+.ly-table[data-tone] .ly-board-brand>svg {color:var(--pt-focus);filter:drop-shadow(0 2px 5px var(--pt-shadow))}
+.ly-table[data-tone] .ly-board-brand strong,
+.ly-table[data-tone] .ly-seat-points,
+.ly-table[data-tone] .ly-status-title,
+.ly-table[data-tone] .ly-table-status {color:var(--pt-ink); text-shadow:var(--pt-text-shadow)}
+.ly-table[data-tone] .ly-board-mode,
+.ly-table[data-tone] .ly-current-play,
+.ly-table[data-tone] .ly-current-play>small,
+.ly-table[data-tone] .ly-table-status small {color:var(--pt-quiet);border-color:var(--pt-line)}
+.ly-table[data-tone] .ly-current-play>b,
+.ly-table[data-tone] .ly-board-commands .ly-command {color:var(--pt-ink)}
+.ly-table[data-tone] .ly-board-commands :is(.ly-speed,.ly-call-policy) {
+  background:linear-gradient(144deg,#ffffff18,transparent),var(--pt-wash);
+  border-color:var(--pt-line);box-shadow:inset 0 1px 1px #ffffff3b,0 2px 5px #0c192211;
+}
+.ly-table[data-tone] .ly-board-commands .ly-speed[data-tempo]:not([data-tempo=normal]) {color:var(--pt-focus)}
+.ly-table[data-tone] .ly-board-commands .ly-call-policy[aria-pressed=true] {
+  color:var(--pt-dark); background:var(--pt-button); border-color:var(--pt-ring); box-shadow:var(--pt-raise);
+}
+.ly-table[data-tone] .ly-board-commands .ly-call-policy[aria-pressed=true]::after {box-shadow:0 1px 0 #fff9}
+.ly-table[data-tone] .ly-board-commands .ly-command:is(:hover,:focus-visible,[aria-expanded=true]) {
+  border-color:var(--pt-line);background-color:var(--pt-wash);box-shadow:inset 0 1px 1px #ffffff52,0 3px 12px -6px var(--pt-shadow);
+}
+.ly-table[data-tone] :is(.ly-command,.ly-hand-tile,.ly-compass-inner):focus-visible {outline-color:var(--pt-focus)}
+.ly-table[data-tone] .ly-seat .ly-seat-identity {
+  color:var(--pt-ink);background:var(--pt-glass);border-color:var(--pt-ring);box-shadow:var(--pt-raise);
+}
+.ly-table[data-tone] .ly-seat-identity::after {background:linear-gradient(116deg,#ffffff17,transparent 31% 70%,#ffffff14)}
+.ly-table[data-tone] .ly-seat:is(.ly-seat--current,.ly-seat--claiming) .ly-seat-identity {
+  background:linear-gradient(128deg,var(--pt-bloom),transparent 70%,#ffffff12),var(--pt-ground);
+  border-color:color-mix(in srgb,var(--pt-accent) 76%,white);
+  box-shadow:var(--pt-raise),0 0 17px var(--pt-bloom);
+}
+.ly-table[data-tone] .ly-seat-identity::before {
+  background:linear-gradient(90deg,var(--pt-edge),var(--pt-accent) 52%,var(--pt-edge));
+  box-shadow:0 0 8px var(--pt-highlight),0 3px 11px var(--pt-bloom);
+}
+.ly-table[data-tone] .ly-seat-identity .ly-avatar {
+  color:var(--pt-ink);border-color:var(--pt-ring);box-shadow:0 2px 5px var(--pt-shadow),inset 0 1px 3px #fff3;
+  background:linear-gradient(140deg,#fff3,var(--pt-highlight));
+}
+.ly-table[data-tone] .ly-seat-wind,.ly-table[data-tone] .ly-round span {
+  color:var(--pt-dark); background:var(--pt-button); border-color:var(--pt-ring);
+  box-shadow:inset 0 1px 1px #fffb,inset 0 -1px 2px #07152718,0 2px 6px var(--pt-shadow);
+}
+.ly-table[data-tone] .ly-seat-name {color:var(--pt-ink)}
+.ly-table[data-tone] .ly-seat-name small {color:var(--pt-quiet);border-color:var(--pt-line);background:var(--pt-wash)}
+.ly-table[data-tone] .ly-compass {color:var(--pt-quiet)}
+.ly-table[data-tone] .ly-compass::before {
+  border-color:var(--pt-ring);background:linear-gradient(127deg,#fff4,#ffffff08 38%,transparent 63%,#fff3);
+  box-shadow:inset 0 1px 3px #ffffff73,0 8px 23px -4px var(--pt-shadow),0 2px 5px #071b2918;
+}
+.ly-table[data-tone] .ly-compass-inner {
+  border-color:var(--pt-ring);
+  background:radial-gradient(ellipse 95% 91% at -14% -22%,#ffffff40,transparent),var(--pt-glass);
+  box-shadow:inset 1px 1px 1px #ffffff54,inset -1px -1px 1px #ffffff57,inset 0 -3px 13px var(--pt-wash);
+}
+.ly-table[data-tone] .ly-compass-inner:hover {border-color:var(--pt-focus)}
+.ly-table[data-tone] .ly-compass-inner::before {
+  background:linear-gradient(90deg,var(--pt-edge),var(--pt-accent));box-shadow:0 1px 9px var(--pt-highlight);
+}
+.ly-table[data-tone] .ly-round,.ly-table[data-tone] .ly-live-count>strong {color:var(--pt-ink)}
+.ly-table[data-tone] .ly-compass-inner[data-low-wall] .ly-live-count>strong {color:var(--pt-alert)}
+.ly-table[data-tone] .ly-compass-inner[data-low-wall]::before {background:var(--pt-alert)}
+.ly-table[data-tone] .ly-live-count,.ly-table[data-tone] .ly-compass-footer,
+.ly-table[data-tone] .ly-dora>span:first-child {color:var(--pt-quiet);border-color:var(--pt-line)}
+.ly-table[data-tone] .ly-compass-footer span:first-child i {background:var(--pt-accent)}
+.ly-table[data-tone=light] .ly-compass-footer span+span i {background:#ae432f}
+.ly-table[data-tone] .ly-compass-inner .ly-dora::after {border-color:var(--pt-quiet)}
+.ly-table[data-tone] .ly-stage[data-actor] .ly-compass-turn {
+  background:var(--pt-accent);color:var(--pt-accent);
+  box-shadow:0 0 0 2px var(--pt-pool),0 0 12px var(--pt-highlight);
+}
+.ly-table[data-tone] .ly-stage[data-actor] .ly-table-status .ly-status-title i {
+  background:var(--pt-accent);box-shadow:0 0 7px var(--pt-highlight);
+}
+.ly-table[data-tone] .ly-seat--self .ly-hand-group::before {
+  background:radial-gradient(ellipse,var(--pt-occlusion),var(--pt-shadow) 55%,transparent 74%);
+}
+.ly-table[data-tone] .ly-hand-tile:is(.ly-playable:focus-visible,.ly-playable:hover,.ly-selected,.ly-in-call,.ly-riichi-candidate)>.ly-tile {
+  box-shadow:0 0 0 1px var(--pt-accent),0 3px 4px var(--pt-shadow),0 10px 13px var(--pt-occlusion),0 0 19px var(--pt-bloom);
+}
+.ly-table[data-tone] .ly-hand-tile.ly-lit-drag>.ly-tile {outline-color:var(--pt-accent)}
+.ly-table[data-tone] .ly-hand-tile.ly-riichi-candidate::after,
+.ly-table[data-tone] .ly-impact i {background:var(--pt-accent);box-shadow:0 0 6px var(--pt-highlight)}
+.ly-table[data-tone] .ly-impact {border-color:var(--pt-highlight);box-shadow:inset 0 0 9px var(--pt-bloom),0 0 8px var(--pt-highlight)}
+.ly-table[data-tone] .ly-last-discard:not(.ly-river-called)>.ly-tile {
+  outline-color:var(--pt-accent);box-shadow:0 0 0 1px var(--pt-edge),0 0 12px var(--pt-highlight),0 2px 5px var(--pt-shadow);
+}
+.ly-table[data-tone] .ly-tile-match {outline-color:var(--pt-accent);filter:brightness(1.025) drop-shadow(0 0 3px var(--pt-highlight))}
+.ly-table[data-tone] .ly-river-tile .ly-tile-match::after {background:var(--pt-bloom);box-shadow:inset 0 0 0 1px var(--pt-edge)}
+.ly-table[data-tone] .ly-effect-body svg {stroke:var(--pt-accent);filter:drop-shadow(0 0 5px var(--pt-highlight))}
+.ly-table[data-tone] .ly-effect-body--gold span {border-color:var(--pt-ring);color:var(--pt-focus);background:var(--pt-fade);text-shadow:none}
+
+/* Calls and waits use the brighter face of the same material. Red is
+   reserved for riichi, furiten, discards and low-wall warnings. */
+.ly-table[data-tone] :is(.ly-action-tray,.ly-wait-strip,.ly-table-ledger,.ly-finger-guide) {
+  --pane-fill:linear-gradient(145deg,#ffffffe6,color-mix(in srgb,var(--pt-haze) 88%,transparent) 49%,color-mix(in srgb,var(--pt-tint) 85%,transparent));
+  --pane-edge:#ffffffce;
+  --pane-shadow:0 12px 32px var(--pt-shadow),inset 0 1px 0 #ffffffd9;
+  color:var(--pt-dark);
+}
+.ly-table[data-tone] :is(.ly-wait-title,.ly-wait-title small,.ly-wait-title b,.ly-wait-item small,.ly-wait-legend,
+  .ly-claim-context,.ly-choice-title,.ly-claim-context b,.ly-table-ledger header b,.ly-table-ledger header small,
+  .ly-table-ledger footer,.ly-ledger-row,.ly-ledger-row[data-me]) {color:var(--pt-dark)}
+.ly-table[data-tone] :is(.ly-ledger-row,.ly-ledger-row i,.ly-table-ledger footer) {border-color:#12233136}
+.ly-table[data-tone] .ly-wait-title.is-furiten {color:#922d24}
+.ly-table[data-tone] .ly-action-tray .ly-action:not(.ly-action--red) {
+  color:var(--pt-dark);
+  background:linear-gradient(145deg,#ffffffe0,var(--pt-haze));
+  box-shadow:0 5px 13px var(--pt-shadow),inset 0 1px 0 #fffffff2,inset 0 -1px 0 #0d1c2e1f;
+}
+.ly-table[data-tone] .ly-action-tray .ly-action.ly-action--quiet {
+  background:linear-gradient(145deg,#ffffffa6,#ffffff29);
+  box-shadow:inset 0 1px 0 #fff9,0 3px 9px #0d283512;
+}
+.ly-table[data-tone] .ly-action-tray .ly-action:is([data-type="ron"],[data-type="tsumo"]) {
+  background:var(--pt-button);color:var(--pt-dark);
+  box-shadow:inset 0 1px 1px #fff,0 4px 12px var(--pt-shadow);
+}
+.ly-table[data-tone=light] .ly-action-tray .ly-action:is([data-type="ron"],[data-type="tsumo"]) {
+  background:var(--pt-focus);color:white;
+}
+.ly-table[data-tone] .ly-finger-guide::after {background:var(--pt-haze)}
+@media (max-width:415px) {
+  .ly-table .ly-board-commands .ly-speed svg {display:block}
+  .ly-table .ly-board-commands .ly-speed span {display:none}
+}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))) {
+  .ly-table[data-tone] {--pt-ground:color-mix(in srgb,var(--pt-pool) 92%,transparent)}
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+  .ly-table .ly-palette-panel {background:#f5f9fb; -webkit-backdrop-filter:none; backdrop-filter:none}
+  .ly-table[data-tone] .ly-stage .ly-seat .ly-seat-identity,
+  .ly-table[data-tone] .ly-stage .ly-compass .ly-compass-inner,
+  .ly-table[data-tone] .ly-board-header {background:var(--pt-pool); -webkit-backdrop-filter:none; backdrop-filter:none}
+  .ly-table[data-tone] :is(.ly-action-tray,.ly-wait-strip,.ly-table-ledger,.ly-finger-guide) {
+    --pane-fill:var(--pt-haze); -webkit-backdrop-filter:none; backdrop-filter:none;
+  }
+}
+
+/* Glazed backs and the thin returning lip on face-up tiles share one
+   material. All hidden tiles receive the same pigment, regardless of ID. */
+.ly-table .ly-palette-sample {
+  --tile-w:20px; display:flex; align-items:center;
+  transform:rotate(8deg); margin-inline:1px 4px;
+}
+.ly-table[data-palette] .ly-tile-back {
+  background:linear-gradient(90deg,#988867,#e5d8bc 13%,#d1bd9c 86%,#917d60);
+  box-shadow:inset 0 -1px 1px #21180b66,0 .7px 1.3px #02091499,1px 2px 3px #0b151d66;
+}
+.ly-table[data-palette] .ly-tile-back::before {
+  background:linear-gradient(90deg,var(--pt-lip),var(--pt-glint) 13%,var(--pt-enamel) 36% 83%,var(--pt-lip));
+  box-shadow:inset 0 -1px 1px #040d1b66;
+}
+.ly-table[data-palette] .ly-tile-back .ly-tile-face {
+  color:var(--pt-seal);
+  background:
+    linear-gradient(144deg,#ffffff25 1%,transparent 32% 72%,#0a101c2b),
+    var(--ly-enamel,radial-gradient(ellipse at 30% 24%,#9a9a9a,#808080 65%,#555)) center / 100% 100% no-repeat,
+    var(--pt-enamel);
+  background-blend-mode:normal,overlay,normal;
+  box-shadow:inset .6px .8px 1px #ffffff69,inset -.7px -.9px 1.4px #07162b9e,0 .5px 1px #04091040;
+}
+.ly-table[data-palette] .ly-tile-back .ly-tile-art>g[stroke] {color:var(--pt-foil)}
+.ly-table[data-palette] .ly-tile-back .ly-tile-art>g[fill=currentColor] {opacity:.97}
+.ly-table[data-palette] .ly-tile-back .ly-tile-face::after {
+  background:linear-gradient(160deg,transparent 9%,#fffeee24 18%,#ffffff04 25%,transparent 37%);
+}
+.ly-table[data-tone] .ly-tile:not(.ly-tile-back) {
+  background:linear-gradient(90deg,var(--pt-lip),var(--pt-glint) 10%,var(--pt-enamel) 45% 83%,var(--pt-lip));
+}
+
+.ly-table > .ly-table-photo {
+  position:absolute; inset:-16px; width:calc(100% + 32px); height:calc(100% + 32px);
+  object-fit:cover; filter:blur(7px); pointer-events:none; z-index:-1;
+}
+.ly-table .ly-photo-settings {flex:none; margin-top:8px; border-top:1px solid #263c501d; font-size:12px}
+.ly-table .ly-photo-settings div:not([hidden]) {display:flex; align-items:center; gap:6px; padding-top:8px}
+.ly-table .ly-photo-settings [hidden] {display:none}
+.ly-table .ly-photo-settings input {flex:1; min-width:0; accent-color:#32627a}
+.ly-table .ly-photo-settings input[type=url] {
+  height:33px; padding:0 9px; border:1px solid #29475d2b; border-radius:10px;
+  background:#ffffff98; color:#22394a; font-size:13px;
+}
+.ly-table .ly-photo-settings button {padding:8px; border-radius:9px; color:#21435b; background:#29475d10}
+.ly-table .ly-photo-settings button:hover {background:#29475d22}
+.ly-table .ly-photo-settings output {min-width:34px;text-align:right}
+.ly-table .ly-photo-settings small:not(:empty) {display:block; margin:6px 0 0; color:#873a2a}
+@media (max-height:430px) {
+  .ly-table .ly-palette-panel {overflow:auto}
+  .ly-table .ly-palette-grid {min-height:55px}
+}

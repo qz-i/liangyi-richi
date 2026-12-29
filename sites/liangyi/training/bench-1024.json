@@ -1,0 +1,947 @@
+{
+  "againstBasic": {
+    "云鹤": {
+      "matches": 1024,
+      "hands": 1024,
+      "wins": 806,
+      "draws": 218,
+      "aborts": 0,
+      "seats": [
+        {
+          "wins": 383,
+          "dealIns": 74,
+          "declarations": 370,
+          "calls": 414,
+          "kans": 31,
+          "tenpaiOnDraw": 117,
+          "pointDeltaPerHand": 1415,
+          "firstPlaces": 524,
+          "meanRank": 1.77,
+          "actions": 17939,
+          "decisionCount": 16622,
+          "milliseconds": {
+            "p50": 0.61,
+            "p95": 1.52,
+            "p99": 2.92,
+            "max": 32.27
+          }
+        },
+        {
+          "wins": 143,
+          "dealIns": 167,
+          "declarations": 258,
+          "calls": 104,
+          "kans": 0,
+          "tenpaiOnDraw": 67,
+          "pointDeltaPerHand": -492,
+          "firstPlaces": 223,
+          "meanRank": 2.28,
+          "actions": 16816,
+          "decisionCount": 15821,
+          "milliseconds": {
+            "p50": 0.03,
+            "p95": 0.08,
+            "p99": 0.17,
+            "max": 2.19
+          }
+        },
+        {
+          "wins": 147,
+          "dealIns": 201,
+          "declarations": 276,
+          "calls": 97,
+          "kans": 0,
+          "tenpaiOnDraw": 66,
+          "pointDeltaPerHand": -532,
+          "firstPlaces": 228,
+          "meanRank": 2.36,
+          "actions": 17362,
+          "decisionCount": 16377,
+          "milliseconds": {
+            "p50": 0.02,
+            "p95": 0.07,
+            "p99": 0.18,
+            "max": 4.13
+          }
+        },
+        {
+          "wins": 138,
+          "dealIns": 173,
+          "declarations": 253,
+          "calls": 93,
+          "kans": 0,
+          "tenpaiOnDraw": 64,
+          "pointDeltaPerHand": -620,
+          "firstPlaces": 217,
+          "meanRank": 2.31,
+          "actions": 17279,
+          "decisionCount": 16408,
+          "milliseconds": {
+            "p50": 0.02,
+            "p95": 0.07,
+            "p99": 0.16,
+            "max": 26.86
+          }
+        }
+      ]
+    },
+    "小栗": {
+      "matches": 1024,
+      "hands": 1024,
+      "wins": 822,
+      "draws": 202,
+      "aborts": 0,
+      "seats": [
+        {
+          "wins": 407,
+          "dealIns": 87,
+          "declarations": 342,
+          "calls": 564,
+          "kans": 44,
+          "tenpaiOnDraw": 117,
+          "pointDeltaPerHand": 1354,
+          "firstPlaces": 543,
+          "meanRank": 1.75,
+          "actions": 17790,
+          "decisionCount": 16520,
+          "milliseconds": {
+            "p50": 0.6,
+            "p95": 1.5,
+            "p99": 2.76,
+            "max": 61.1
+          }
+        },
+        {
+          "wins": 133,
+          "dealIns": 176,
+          "declarations": 259,
+          "calls": 98,
+          "kans": 0,
+          "tenpaiOnDraw": 64,
+          "pointDeltaPerHand": -637,
+          "firstPlaces": 202,
+          "meanRank": 2.33,
+          "actions": 16690,
+          "decisionCount": 15711,
+          "milliseconds": {
+            "p50": 0.03,
+            "p95": 0.07,
+            "p99": 0.16,
+            "max": 26.18
+          }
+        },
+        {
+          "wins": 154,
+          "dealIns": 205,
+          "declarations": 265,
+          "calls": 97,
+          "kans": 0,
+          "tenpaiOnDraw": 57,
+          "pointDeltaPerHand": -451,
+          "firstPlaces": 219,
+          "meanRank": 2.36,
+          "actions": 17212,
+          "decisionCount": 16273,
+          "milliseconds": {
+            "p50": 0.02,
+            "p95": 0.07,
+            "p99": 0.16,
+            "max": 8.86
+          }
+        },
+        {
+          "wins": 133,
+          "dealIns": 159,
+          "declarations": 250,
+          "calls": 88,
+          "kans": 0,
+          "tenpaiOnDraw": 58,
+          "pointDeltaPerHand": -475,
+          "firstPlaces": 198,
+          "meanRank": 2.31,
+          "actions": 17065,
+          "decisionCount": 16192,
+          "milliseconds": {
+            "p50": 0.02,
+            "p95": 0.07,
+            "p99": 0.15,
+            "max": 6.19
+          }
+        }
+      ]
+    },
+    "墨夜": {
+      "matches": 1024,
+      "hands": 1024,
+      "wins": 783,
+      "draws": 241,
+      "aborts": 0,
+      "seats": [
+        {
+          "wins": 345,
+          "dealIns": 70,
+          "declarations": 413,
+          "calls": 185,
+          "kans": 27,
+          "tenpaiOnDraw": 105,
+          "pointDeltaPerHand": 1387,
+          "firstPlaces": 480,
+          "meanRank": 1.82,
+          "actions": 18190,
+          "decisionCount": 16764,
+          "milliseconds": {
+            "p50": 0.6,
+            "p95": 1.37,
+            "p99": 2.25,
+            "max": 50.57
+          }
+        },
+        {
+          "wins": 156,
+          "dealIns": 152,
+          "declarations": 267,
+          "calls": 104,
+          "kans": 0,
+          "tenpaiOnDraw": 72,
+          "pointDeltaPerHand": -433,
+          "firstPlaces": 251,
+          "meanRank": 2.22,
+          "actions": 16969,
+          "decisionCount": 15912,
+          "milliseconds": {
+            "p50": 0.02,
+            "p95": 0.06,
+            "p99": 0.12,
+            "max": 8.07
+          }
+        },
+        {
+          "wins": 145,
+          "dealIns": 184,
+          "declarations": 277,
+          "calls": 94,
+          "kans": 0,
+          "tenpaiOnDraw": 74,
+          "pointDeltaPerHand": -583,
+          "firstPlaces": 250,
+          "meanRank": 2.28,
+          "actions": 17586,
+          "decisionCount": 16570,
+          "milliseconds": {
+            "p50": 0.02,
+            "p95": 0.06,
+            "p99": 0.13,
+            "max": 14.77
+          }
+        },
+        {
+          "wins": 142,
+          "dealIns": 181,
+          "declarations": 258,
+          "calls": 95,
+          "kans": 0,
+          "tenpaiOnDraw": 73,
+          "pointDeltaPerHand": -620,
+          "firstPlaces": 240,
+          "meanRank": 2.29,
+          "actions": 17557,
+          "decisionCount": 16638,
+          "milliseconds": {
+            "p50": 0.02,
+            "p95": 0.06,
+            "p99": 0.13,
+            "max": 2.41
+          }
+        }
+      ]
+    }
+  },
+  "againstReference": {
+    "云鹤": {
+      "trained": {
+        "matches": 1024,
+        "hands": 1024,
+        "wins": 910,
+        "draws": 113,
+        "aborts": 1,
+        "seats": [
+          {
+            "wins": 248,
+            "dealIns": 141,
+            "declarations": 297,
+            "calls": 376,
+            "kans": 29,
+            "tenpaiOnDraw": 62,
+            "pointDeltaPerHand": 213,
+            "firstPlaces": 287,
+            "meanRank": 2.19,
+            "actions": 15549,
+            "decisionCount": 0,
+            "milliseconds": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          },
+          {
+            "wins": 220,
+            "dealIns": 149,
+            "declarations": 300,
+            "calls": 386,
+            "kans": 29,
+            "tenpaiOnDraw": 68,
+            "pointDeltaPerHand": -99,
+            "firstPlaces": 267,
+            "meanRank": 2.27,
+            "actions": 15483,
+            "decisionCount": 0,
+            "milliseconds": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          },
+          {
+            "wins": 241,
+            "dealIns": 167,
+            "declarations": 277,
+            "calls": 474,
+            "kans": 29,
+            "tenpaiOnDraw": 63,
+            "pointDeltaPerHand": -181,
+            "firstPlaces": 282,
+            "meanRank": 2.25,
+            "actions": 15641,
+            "decisionCount": 0,
+            "milliseconds": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          },
+          {
+            "wins": 210,
+            "dealIns": 127,
+            "declarations": 293,
+            "calls": 229,
+            "kans": 29,
+            "tenpaiOnDraw": 42,
+            "pointDeltaPerHand": -67,
+            "firstPlaces": 237,
+            "meanRank": 2.26,
+            "actions": 15736,
+            "decisionCount": 0,
+            "milliseconds": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          }
+        ]
+      },
+      "initial": {
+        "matches": 1024,
+        "hands": 1024,
+        "wins": 910,
+        "draws": 113,
+        "aborts": 1,
+        "seats": [
+          {
+            "wins": 255,
+            "dealIns": 149,
+            "declarations": 284,
+            "calls": 426,
+            "kans": 27,
+            "tenpaiOnDraw": 61,
+            "pointDeltaPerHand": 262,
+            "firstPlaces": 295,
+            "meanRank": 2.18,
+            "actions": 15580,
+            "decisionCount": 0,
+            "milliseconds": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          },
+          {
+            "wins": 219,
+            "dealIns": 146,
+            "declarations": 304,
+            "calls": 387,
+            "kans": 37,
+            "tenpaiOnDraw": 65,
+            "pointDeltaPerHand": -101,
+            "firstPlaces": 261,
+            "meanRank": 2.27,
+            "actions": 15538,
+            "decisionCount": 0,
+            "milliseconds": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          },
+          {
+            "wins": 234,
+            "dealIns": 168,
+            "declarations": 275,
+            "calls": 464,
+            "kans": 33,
+            "tenpaiOnDraw": 68,
+            "pointDeltaPerHand": -224,
+            "firstPlaces": 280,
+            "meanRank": 2.24,
+            "actions": 15652,
+            "decisionCount": 0,
+            "milliseconds": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          },
+          {
+            "wins": 212,
+            "dealIns": 126,
+            "declarations": 289,
+            "calls": 231,
+            "kans": 29,
+            "tenpaiOnDraw": 40,
+            "pointDeltaPerHand": -66,
+            "firstPlaces": 238,
+            "meanRank": 2.27,
+            "actions": 15727,
+            "decisionCount": 0,
+            "milliseconds": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          }
+        ]
+      }
+    },
+    "小栗": {
+      "trained": {
+        "matches": 1024,
+        "hands": 1024,
+        "wins": 911,
+        "draws": 112,
+        "aborts": 1,
+        "seats": [
+          {
+            "wins": 254,
+            "dealIns": 154,
+            "declarations": 283,
+            "calls": 481,
+            "kans": 29,
+            "tenpaiOnDraw": 67,
+            "pointDeltaPerHand": 112,
+            "firstPlaces": 304,
+            "meanRank": 2.18,
+            "actions": 15410,
+            "decisionCount": 0,
+            "milliseconds": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          },
+          {
+            "wins": 207,
+            "dealIns": 163,
+            "declarations": 304,
+            "calls": 376,
+            "kans": 32,
+            "tenpaiOnDraw": 56,
+            "pointDeltaPerHand": -234,
+            "firstPlaces": 242,
+            "meanRank": 2.34,
+            "actions": 15374,
+            "decisionCount": 0,
+            "milliseconds": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          },
+          {
+            "wins": 241,
+            "dealIns": 155,
+            "declarations": 280,
+            "calls": 476,
+            "kans": 28,
+            "tenpaiOnDraw": 71,
+            "pointDeltaPerHand": -19,
+            "firstPlaces": 288,
+            "meanRank": 2.22,
+            "actions": 15577,
+            "decisionCount": 0,
+            "milliseconds": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          },
+          {
+            "wins": 221,
+            "dealIns": 132,
+            "declarations": 302,
+            "calls": 220,
+            "kans": 25,
+            "tenpaiOnDraw": 47,
+            "pointDeltaPerHand": 5,
+            "firstPlaces": 251,
+            "meanRank": 2.24,
+            "actions": 15567,
+            "decisionCount": 0,
+            "milliseconds": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          }
+        ]
+      },
+      "initial": {
+        "matches": 1024,
+        "hands": 1024,
+        "wins": 911,
+        "draws": 112,
+        "aborts": 1,
+        "seats": [
+          {
+            "wins": 254,
+            "dealIns": 154,
+            "declarations": 283,
+            "calls": 481,
+            "kans": 29,
+            "tenpaiOnDraw": 67,
+            "pointDeltaPerHand": 112,
+            "firstPlaces": 304,
+            "meanRank": 2.18,
+            "actions": 15410,
+            "decisionCount": 0,
+            "milliseconds": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          },
+          {
+            "wins": 207,
+            "dealIns": 163,
+            "declarations": 304,
+            "calls": 376,
+            "kans": 32,
+            "tenpaiOnDraw": 56,
+            "pointDeltaPerHand": -234,
+            "firstPlaces": 242,
+            "meanRank": 2.34,
+            "actions": 15374,
+            "decisionCount": 0,
+            "milliseconds": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          },
+          {
+            "wins": 241,
+            "dealIns": 155,
+            "declarations": 280,
+            "calls": 476,
+            "kans": 28,
+            "tenpaiOnDraw": 71,
+            "pointDeltaPerHand": -19,
+            "firstPlaces": 288,
+            "meanRank": 2.22,
+            "actions": 15577,
+            "decisionCount": 0,
+            "milliseconds": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          },
+          {
+            "wins": 221,
+            "dealIns": 132,
+            "declarations": 302,
+            "calls": 220,
+            "kans": 25,
+            "tenpaiOnDraw": 47,
+            "pointDeltaPerHand": 5,
+            "firstPlaces": 251,
+            "meanRank": 2.24,
+            "actions": 15567,
+            "decisionCount": 0,
+            "milliseconds": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          }
+        ]
+      }
+    },
+    "墨夜": {
+      "trained": {
+        "matches": 1024,
+        "hands": 1024,
+        "wins": 898,
+        "draws": 125,
+        "aborts": 1,
+        "seats": [
+          {
+            "wins": 220,
+            "dealIns": 131,
+            "declarations": 310,
+            "calls": 171,
+            "kans": 22,
+            "tenpaiOnDraw": 56,
+            "pointDeltaPerHand": 141,
+            "firstPlaces": 255,
+            "meanRank": 2.22,
+            "actions": 15758,
+            "decisionCount": 0,
+            "milliseconds": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          },
+          {
+            "wins": 219,
+            "dealIns": 152,
+            "declarations": 310,
+            "calls": 376,
+            "kans": 27,
+            "tenpaiOnDraw": 71,
+            "pointDeltaPerHand": -268,
+            "firstPlaces": 266,
+            "meanRank": 2.27,
+            "actions": 15630,
+            "decisionCount": 0,
+            "milliseconds": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          },
+          {
+            "wins": 252,
+            "dealIns": 158,
+            "declarations": 282,
+            "calls": 483,
+            "kans": 31,
+            "tenpaiOnDraw": 76,
+            "pointDeltaPerHand": -99,
+            "firstPlaces": 305,
+            "meanRank": 2.2,
+            "actions": 15844,
+            "decisionCount": 0,
+            "milliseconds": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          },
+          {
+            "wins": 215,
+            "dealIns": 135,
+            "declarations": 299,
+            "calls": 236,
+            "kans": 33,
+            "tenpaiOnDraw": 57,
+            "pointDeltaPerHand": 69,
+            "firstPlaces": 258,
+            "meanRank": 2.24,
+            "actions": 15912,
+            "decisionCount": 0,
+            "milliseconds": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          }
+        ]
+      },
+      "initial": {
+        "matches": 1024,
+        "hands": 1024,
+        "wins": 905,
+        "draws": 118,
+        "aborts": 1,
+        "seats": [
+          {
+            "wins": 229,
+            "dealIns": 144,
+            "declarations": 289,
+            "calls": 242,
+            "kans": 21,
+            "tenpaiOnDraw": 53,
+            "pointDeltaPerHand": 160,
+            "firstPlaces": 263,
+            "meanRank": 2.21,
+            "actions": 15697,
+            "decisionCount": 0,
+            "milliseconds": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          },
+          {
+            "wins": 220,
+            "dealIns": 149,
+            "declarations": 304,
+            "calls": 382,
+            "kans": 28,
+            "tenpaiOnDraw": 67,
+            "pointDeltaPerHand": -167,
+            "firstPlaces": 266,
+            "meanRank": 2.25,
+            "actions": 15571,
+            "decisionCount": 0,
+            "milliseconds": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          },
+          {
+            "wins": 253,
+            "dealIns": 156,
+            "declarations": 288,
+            "calls": 473,
+            "kans": 29,
+            "tenpaiOnDraw": 72,
+            "pointDeltaPerHand": -103,
+            "firstPlaces": 302,
+            "meanRank": 2.21,
+            "actions": 15782,
+            "decisionCount": 0,
+            "milliseconds": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          },
+          {
+            "wins": 211,
+            "dealIns": 136,
+            "declarations": 299,
+            "calls": 233,
+            "kans": 32,
+            "tenpaiOnDraw": 53,
+            "pointDeltaPerHand": -38,
+            "firstPlaces": 251,
+            "meanRank": 2.26,
+            "actions": 15832,
+            "decisionCount": 0,
+            "milliseconds": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  "mixedEast": {
+    "matches": 16,
+    "hands": 97,
+    "wins": 89,
+    "draws": 8,
+    "aborts": 0,
+    "seats": [
+      {
+        "wins": 30,
+        "dealIns": 9,
+        "declarations": 33,
+        "calls": 42,
+        "kans": 6,
+        "tenpaiOnDraw": 3,
+        "pointDeltaPerHand": 910,
+        "firstPlaces": 7,
+        "meanRank": 2,
+        "actions": 1537,
+        "decisionCount": 1446,
+        "milliseconds": {
+          "p50": 0.65,
+          "p95": 1.81,
+          "p99": 3.17,
+          "max": 19.62
+        }
+      },
+      {
+        "wins": 27,
+        "dealIns": 8,
+        "declarations": 31,
+        "calls": 27,
+        "kans": 5,
+        "tenpaiOnDraw": 6,
+        "pointDeltaPerHand": 499,
+        "firstPlaces": 5,
+        "meanRank": 2,
+        "actions": 1523,
+        "decisionCount": 1398,
+        "milliseconds": {
+          "p50": 0.65,
+          "p95": 1.55,
+          "p99": 2.58,
+          "max": 33.54
+        }
+      },
+      {
+        "wins": 22,
+        "dealIns": 12,
+        "declarations": 32,
+        "calls": 12,
+        "kans": 4,
+        "tenpaiOnDraw": 5,
+        "pointDeltaPerHand": 287,
+        "firstPlaces": 4,
+        "meanRank": 2.44,
+        "actions": 1510,
+        "decisionCount": 1388,
+        "milliseconds": {
+          "p50": 0.69,
+          "p95": 1.61,
+          "p99": 2.64,
+          "max": 5.68
+        }
+      },
+      {
+        "wins": 11,
+        "dealIns": 31,
+        "declarations": 25,
+        "calls": 8,
+        "kans": 0,
+        "tenpaiOnDraw": 2,
+        "pointDeltaPerHand": -1696,
+        "firstPlaces": 0,
+        "meanRank": 3.56,
+        "actions": 1407,
+        "decisionCount": 1295,
+        "milliseconds": {
+          "p50": 0.03,
+          "p95": 0.08,
+          "p99": 0.21,
+          "max": 1.8
+        }
+      }
+    ]
+  },
+  "mixedSouth": {
+    "matches": 4,
+    "hands": 41,
+    "wins": 32,
+    "draws": 9,
+    "aborts": 0,
+    "seats": [
+      {
+        "wins": 9,
+        "dealIns": 4,
+        "declarations": 11,
+        "calls": 23,
+        "kans": 1,
+        "tenpaiOnDraw": 8,
+        "pointDeltaPerHand": 59,
+        "firstPlaces": 2,
+        "meanRank": 2.25,
+        "actions": 639,
+        "decisionCount": 592,
+        "milliseconds": {
+          "p50": 0.57,
+          "p95": 1.28,
+          "p99": 2.46,
+          "max": 4.05
+        }
+      },
+      {
+        "wins": 12,
+        "dealIns": 2,
+        "declarations": 14,
+        "calls": 13,
+        "kans": 3,
+        "tenpaiOnDraw": 4,
+        "pointDeltaPerHand": 380,
+        "firstPlaces": 0,
+        "meanRank": 2,
+        "actions": 633,
+        "decisionCount": 571,
+        "milliseconds": {
+          "p50": 0.58,
+          "p95": 1.39,
+          "p99": 2.42,
+          "max": 4.48
+        }
+      },
+      {
+        "wins": 11,
+        "dealIns": 5,
+        "declarations": 12,
+        "calls": 6,
+        "kans": 1,
+        "tenpaiOnDraw": 2,
+        "pointDeltaPerHand": 1095,
+        "firstPlaces": 2,
+        "meanRank": 2,
+        "actions": 638,
+        "decisionCount": 587,
+        "milliseconds": {
+          "p50": 0.58,
+          "p95": 1.24,
+          "p99": 1.75,
+          "max": 4.7
+        }
+      },
+      {
+        "wins": 0,
+        "dealIns": 8,
+        "declarations": 9,
+        "calls": 3,
+        "kans": 0,
+        "tenpaiOnDraw": 4,
+        "pointDeltaPerHand": -1534,
+        "firstPlaces": 0,
+        "meanRank": 3.75,
+        "actions": 599,
+        "decisionCount": 548,
+        "milliseconds": {
+          "p50": 0.03,
+          "p95": 0.05,
+          "p99": 0.08,
+          "max": 2.08
+        }
+      }
+    ]
+  }
+}

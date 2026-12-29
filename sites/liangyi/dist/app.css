@@ -1,0 +1,372 @@
+:root {
+  color-scheme: dark;
+  background: #071b1d;
+  --ly-app-serif: "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+  --ly-app-sans: "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --ly-app-paper: #f4e5c7;
+  --ly-app-gold: #e9c68b;
+  --ly-app-muted: #bdc8bb;
+}
+
+body { margin: 0; }
+[hidden] { display: none !important; }
+#ly-app { min-height: 100vh; min-height: 100dvh; }
+.ly-play-area {
+  position: fixed;
+  inset: 0;
+  background: #071b1d;
+  overflow: hidden;
+  isolation: isolate;
+}
+.ly-app-table { position: absolute; inset: 0; }
+.ly-app-notice,
+.ly-room-notice,
+.ly-no-script {
+  padding: .7rem 1.1rem;
+  margin: 0;
+  border: 1px solid #ba99627d;
+  border-radius: 5px;
+  background: #122b29;
+  color: var(--ly-app-paper);
+  box-shadow: 0 5px 24px #041415ac;
+  font: 14px/1.5 var(--ly-app-sans);
+  text-align: center;
+}
+.ly-app-notice,
+.ly-room-notice {
+  position: fixed;
+  z-index: 15;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.ly-app-notice { bottom: max(18px, env(safe-area-inset-bottom)); }
+.ly-room-notice { top: max(64px, calc(env(safe-area-inset-top) + 50px)); }
+.ly-no-script { max-width: 400px; margin: 2rem auto; }
+
+.ly-app-dialog,
+.ly-handover {
+  color: var(--ly-app-paper);
+  font: 15px/1.55 var(--ly-app-sans);
+}
+.ly-app-dialog *, .ly-handover * { box-sizing: border-box; }
+.ly-app-dialog {
+  width: min(440px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  overflow: auto;
+  box-shadow: 0 22px 90px #010d11b8;
+  animation: ly-app-reveal 170ms ease-out both;
+}
+.ly-app-dialog::backdrop { background: #031014c9; backdrop-filter: blur(5px); }
+.ly-app-panel {
+  position: relative;
+  padding: clamp(23px, 5vw, 41px) clamp(23px, 7vw, 46px) clamp(23px, 5vw, 34px);
+  border: 1px solid #ac8f5f;
+  border-radius: 11px;
+  background:
+    radial-gradient(ellipse at 50% 0, #517b6477 0, transparent 57%),
+    linear-gradient(145deg, #173b35, #102a28 59%, #102322);
+  box-shadow: inset 0 0 0 5px #0c2424, inset 0 0 0 6px #debb7952;
+  text-align: center;
+}
+.ly-app-panel h2 {
+  margin: 5px 0 8px;
+  color: #f4dfb3;
+  font: 740 clamp(26px, 6vw, 34px)/1.22 var(--ly-app-serif);
+  letter-spacing: .1em;
+  overflow-wrap: anywhere;
+}
+.ly-app-panel h2 b { font-weight: inherit; }
+.ly-app-panel p { margin: 0 0 23px; color: var(--ly-app-muted); font-size: 14px; }
+.ly-app-seal {
+  display: block;
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 8px;
+  fill: none;
+  stroke: var(--ly-app-gold);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+}
+.ly-app-close,
+.ly-app-action {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ly-app-close {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ly-app-gold);
+}
+.ly-app-close:hover { background: #debb791c; }
+.ly-app-actions { display: grid; gap: 9px; }
+.ly-app-action-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.ly-app-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 47px;
+  padding: 7px 12px;
+  border: 1px solid #d7b77d6b;
+  border-radius: 5px;
+  background: linear-gradient(150deg, #d9be8522, #142e2b3d);
+  color: #f1dfbf;
+  letter-spacing: .035em;
+  transition: background-color 140ms, border-color 140ms, filter 140ms;
+}
+.ly-app-action .ly-icon { width: 20px; height: 20px; }
+.ly-app-action:hover { background-color: #c7b48520; border-color: #d7b77dc2; }
+.ly-app-action.ly-app-primary {
+  border-color: #efd196;
+  background: linear-gradient(151deg, #f1dcaa, #cda364);
+  box-shadow: inset 0 0 0 2px #73552e48, 0 3px 8px #081b1a7a;
+  color: #243124;
+  font-weight: 750;
+}
+.ly-app-action.ly-app-primary:hover { filter: brightness(1.09); }
+.ly-app-action.ly-app-quiet { border-color: transparent; background: transparent; color: #cfbea0; }
+.ly-app-action.ly-app-quiet:hover { background-color: #d9be851b; }
+.ly-app-dialog button:focus-visible,
+.ly-handover button:focus-visible { outline: 2px solid #ffe0a3; outline-offset: 2px; }
+
+.ly-handover {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background:
+    radial-gradient(ellipse at 50% 45%, #21433c8f, #061c1fe5 74%),
+    linear-gradient(#0e2928ce, #061b1def),
+    url('./art/table.webp') center / cover no-repeat #061b1d;
+}
+.ly-handover-panel { width: min(420px, 100%); box-shadow: inset 0 0 0 5px #0c2424, inset 0 0 0 6px #debb7952, 0 16px 60px #010d1188; }
+.ly-handover-panel h2:focus { outline: 0; }
+.ly-handover-portrait {
+  position: relative;
+  width: clamp(72px, 16vw, 92px);
+  height: clamp(72px, 16vw, 92px);
+  margin: 0 auto 18px;
+  padding: 4px;
+  border: 1px solid #d7b77d9c;
+  border-radius: 50%;
+  background: #122b27;
+}
+.ly-handover-portrait img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.ly-handover-portrait span {
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 8px 2px;
+  border: 1px solid #bb995f;
+  border-radius: 3px;
+  background: #112724;
+  color: var(--ly-app-gold);
+  font: 700 12px/1.5 var(--ly-app-serif);
+  white-space: nowrap;
+}
+
+@keyframes ly-app-reveal {
+  from { opacity: .4; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-height: 420px) {
+  .ly-app-panel { padding-block: 15px; }
+  .ly-app-panel p { margin-bottom: 12px; }
+  .ly-handover-portrait { width: 61px; height: 61px; }
+  .ly-app-action { min-height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ly-app-dialog { animation: none; }
+  .ly-app-action { transition: none; }
+}
+body[data-ly-reduced-motion="true"] .ly-app-dialog { animation: none; }
+body[data-ly-reduced-motion="true"] .ly-app-action { transition: none; }
+
+/* In-game overlays: verdant single-layer acrylic. */
+body:has(.ly-play-area) {
+  --ly-game-ink: #06382d;
+  --ly-game-text: #f3fff8;
+  --ly-game-muted: #c6dfd2;
+  --ly-game-glass: rgb(6 56 45 / 86%);
+  --ly-game-edge: rgb(208 255 231 / 34%);
+  --ly-game-cta: linear-gradient(135deg, #bdff7e, #82ebb0);
+}
+body:has(.ly-play-area) .ly-app-notice,
+body:has(.ly-play-area) .ly-room-notice {
+  border: 1px solid var(--ly-game-edge);
+  border-radius: 18px;
+  background: var(--ly-game-glass);
+  color: var(--ly-game-text);
+  box-shadow: 0 12px 36px rgb(0 20 15 / 28%), inset 0 1px 0 rgb(255 255 255 / 16%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  backdrop-filter: blur(18px) saturate(135%);
+}
+body:has(.ly-play-area) .ly-app-dialog {
+  border-radius: 24px;
+  color: var(--ly-game-text);
+  box-shadow: 0 24px 72px rgb(0 20 15 / 34%);
+}
+body:has(.ly-play-area) .ly-app-dialog::backdrop {
+  background: rgb(2 24 19 / 55%);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+}
+body:has(.ly-play-area) .ly-app-dialog .ly-app-panel,
+body:has(.ly-play-area) .ly-handover .ly-app-panel {
+  border: 1px solid var(--ly-game-edge);
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgb(6 56 45 / 94%), rgb(4 42 34 / 91%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 18%), 0 18px 54px rgb(0 20 15 / 26%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+  text-align: center;
+}
+body:has(.ly-play-area) .ly-app-panel h2 { color: var(--ly-game-text); }
+body:has(.ly-play-area) .ly-app-panel p { color: var(--ly-game-muted); }
+body:has(.ly-play-area) .ly-app-seal { stroke: #bdff7e; }
+body:has(.ly-play-area) .ly-app-close {
+  border-radius: 14px;
+  color: var(--ly-game-text);
+}
+body:has(.ly-play-area) .ly-app-close:hover { background: rgb(255 255 255 / 10%); }
+body:has(.ly-play-area) .ly-app-action {
+  min-height: 48px;
+  border: 1px solid rgb(219 255 235 / 25%);
+  border-radius: 15px;
+  background: rgb(255 255 255 / 7%);
+  color: var(--ly-game-text);
+  transition: background-color 140ms ease, border-color 140ms ease, filter 140ms ease, transform 140ms ease;
+}
+body:has(.ly-play-area) .ly-app-action:hover {
+  border-color: rgb(219 255 235 / 48%);
+  background: rgb(255 255 255 / 12%);
+}
+body:has(.ly-play-area) .ly-app-action:active { transform: scale(.985); }
+body:has(.ly-play-area) .ly-app-action.ly-app-primary {
+  border-color: rgb(255 255 255 / 35%);
+  background: var(--ly-game-cta);
+  box-shadow: 0 5px 18px rgb(130 235 176 / 16%), inset 0 1px 0 rgb(255 255 255 / 55%);
+  color: var(--ly-game-ink);
+}
+body:has(.ly-play-area) .ly-app-action.ly-app-quiet { color: var(--ly-game-muted); }
+body:has(.ly-play-area) .ly-app-action.ly-app-quiet:hover { background: rgb(255 255 255 / 8%); }
+body:has(.ly-play-area) .ly-app-dialog button:focus-visible,
+body:has(.ly-play-area) .ly-handover button:focus-visible {
+  outline: 2px solid #bdff7e;
+  outline-offset: 3px;
+}
+body:has(.ly-play-area) .ly-handover {
+  background: rgb(3 35 28 / 58%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  backdrop-filter: blur(12px) saturate(135%);
+}
+body:has(.ly-play-area) .ly-handover-panel { width: min(420px, 100%); }
+body:has(.ly-play-area) .ly-handover-portrait {
+  border-color: var(--ly-game-edge);
+  background: rgb(255 255 255 / 9%);
+}
+body:has(.ly-play-area) .ly-handover-portrait span {
+  border: 1px solid var(--ly-game-edge);
+  border-radius: 999px;
+  background: #06382d;
+  color: #bdff7e;
+  font-family: var(--ly-app-sans);
+}
+
+/* The in-game settings sheet is the only lobby dialog styled here. */
+body:has(.ly-play-area) .ly-dialog:has(.ly-settings-form) {
+  color: var(--ly-game-text);
+  color-scheme: dark;
+}
+body:has(.ly-play-area) .ly-dialog:has(.ly-settings-form)::backdrop {
+  background: rgb(2 24 19 / 55%);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+}
+body:has(.ly-play-area) .ly-dialog:has(.ly-settings-form) .ly-sheet {
+  border: 1px solid var(--ly-game-edge);
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgb(6 56 45 / 94%), rgb(4 42 34 / 91%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 18%), 0 18px 54px rgb(0 20 15 / 26%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+}
+body:has(.ly-play-area) .ly-dialog:has(.ly-settings-form) .ly-sheet-ribbon { display: none; }
+body:has(.ly-play-area) .ly-dialog:has(.ly-settings-form) .ly-sheet-heading h2,
+body:has(.ly-play-area) .ly-dialog:has(.ly-settings-form) .ly-fieldset legend,
+body:has(.ly-play-area) .ly-dialog:has(.ly-settings-form) .ly-switch-copy strong { color: var(--ly-game-text); }
+body:has(.ly-play-area) .ly-dialog:has(.ly-settings-form) .ly-sheet-x { color: var(--ly-game-text); }
+body:has(.ly-play-area) .ly-dialog:has(.ly-settings-form) .ly-sheet-x:hover { background: rgb(255 255 255 / 10%); }
+body:has(.ly-play-area) .ly-dialog:has(.ly-settings-form) .ly-switch-copy small { color: var(--ly-game-muted); }
+body:has(.ly-play-area) .ly-dialog:has(.ly-settings-form) .ly-segments {
+  border: 1px solid var(--ly-game-edge);
+  border-radius: 16px;
+  background: rgb(0 24 18 / 24%);
+}
+body:has(.ly-play-area) .ly-dialog:has(.ly-settings-form) .ly-segments label span { border-radius: 12px; }
+body:has(.ly-play-area) .ly-dialog:has(.ly-settings-form) .ly-segments input:checked + span {
+  background: var(--ly-game-cta);
+  color: var(--ly-game-ink);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 48%);
+}
+body:has(.ly-play-area) .ly-dialog:has(.ly-settings-form) .ly-switch {
+  border: 1px solid rgb(208 255 231 / 19%);
+  border-radius: 15px;
+  background: rgb(255 255 255 / 5%);
+}
+body:has(.ly-play-area) .ly-dialog:has(.ly-settings-form) .ly-toggle { border-radius: 999px; }
+body:has(.ly-play-area) .ly-dialog:has(.ly-settings-form) .ly-toggle::after { border-radius: 50%; }
+body:has(.ly-play-area) .ly-dialog:has(.ly-settings-form) input:checked + .ly-toggle {
+  background: linear-gradient(135deg, #bdff7e, #82ebb0);
+}
+body:has(.ly-play-area) .ly-dialog:has(.ly-settings-form) .ly-sheet-primary {
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 15px;
+  background: var(--ly-game-cta);
+  color: var(--ly-game-ink);
+  box-shadow: 0 5px 18px rgb(130 235 176 / 16%), inset 0 1px 0 rgb(255 255 255 / 55%);
+}
+body:has(.ly-play-area) .ly-dialog:has(.ly-settings-form) :focus-visible,
+body:has(.ly-play-area) .ly-dialog:has(.ly-settings-form) label:has(:focus-visible) {
+  outline-color: #bdff7e;
+}
+@media (max-width: 420px) {
+  body:has(.ly-play-area) .ly-app-dialog .ly-app-panel,
+  body:has(.ly-play-area) .ly-handover .ly-app-panel { padding-inline: 20px; }
+  body:has(.ly-play-area) .ly-app-action-pair { gap: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(.ly-play-area) .ly-app-dialog,
+  body:has(.ly-play-area) .ly-dialog:has(.ly-settings-form) { animation: none; }
+  body:has(.ly-play-area) .ly-app-action { transition: none; }
+}
+body:has(.ly-play-area) .ly-app-action[data-app-action="haptics"][aria-pressed="true"] {
+  color:#deffb2;
+  border-color:#b6ff9080;
+  background:#a4fc8222;
+}

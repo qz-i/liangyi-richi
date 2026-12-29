@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#082f27">
+<title>六役同和，需要等多久？ · 两仪立直联赛研究</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<div class="garden" aria-hidden="true"></div>
+<header class="top"><div class="wrap line">
+<a href="#home" class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M22 5a17 17 0 0 0 0 34a8.5 8.5 0 0 0 0-17a8.5 8.5 0 0 1 0-17" fill="currentColor"/><circle cx="22" cy="13.5" r="2.6" fill="currentColor"/><circle cx="22" cy="30.5" r="2.6" fill="#133e32"/><path d="M29 9q12 15-1 26" fill="none" stroke="currentColor" opacity=".55"/></svg><span>两仪立直</span><em>联赛研究</em></a>
+<nav aria-label="研究章节"><a href="#chance">概率</a><a href="#roles">役种</a><a href="#score">符点</a><a href="#people">程序</a><a href="#tables">数据表</a></nav>
+<a class="playLink" href="replay.html">看牌谱</a>
+</div></header>
+<main>
+<div id="home" class="cover">
+<div class="wrap">
+<div class="cover-heading"><div>
+<div class="eyebrow spl"><span></span>四人南场　/　客风雀头 0 符</div>
+<h1>六役同和，<br>需要等多久<span>？</span></h1>
+<p id="heroLead"></p></div>
+<div id="heroOdds" class="frost glass"></div>
+</div>
+<div id="heroHand" class="frost showcase"></div>
+<div class="totals" id="totals"></div>
+</div></div>
+<div class="paper">
+<section id="chance" class="wrap block">
+<div class="opener"><div class="issue" aria-hidden="true">和</div><div><div class="eyebrow">六役同和　/　发生概率</div><h2>第一例出现后，继续发牌</h2><p id="leadChance" class="lead"></p></div></div>
+<div class="card"><div class="line row-head"><div><h3>这手牌有多罕见？</h3><p class="sub">选择不同分母，查看同一批对局的频率和 95% 区间。</p></div><div class="segment" id="denom"></div></div>
+<div id="estimates"></div><div class="explain" id="methodShort"></div></div>
+<div class="duo"><article class="card"><h3>实测频率如何变化</h3><p class="sub">纵轴为每亿局命中次数，横轴为累计轮数。</p><div id="history"></div></article>
+<article class="card"><h3>前后两段分别看</h3><p class="sub">第一例所在的牌局归入前段。两段相加等于全样本。</p><div id="parts"></div></article></div>
+<details class="explanation"><summary>条件估计怎样计算，为什么还要看实测？</summary><div id="probNotes"></div></details>
+<div class="splitTitle"><h3>从两般高到六役，难在哪里？</h3><span>每步沿用上一步的和牌手</span></div>
+<div id="funnel" class="card"></div>
+<div class="duo"><article class="card"><h3>什么样的牌能和？</h3><div id="howSix"></div></article>
+<article class="card"><h3>再看四杠子</h3><div id="kanPath"></div></article></div>
+<section class="gallery"><div class="line row-head"><div><h3>逐局看牌</h3><p class="sub">点击牌例查看起手、关键鸣牌、每一巡的牌河与最终结算。</p></div><div class="segment" id="group"></div></div>
+<div id="featured" class="features"></div><div id="shotsNav" class="line"></div></section>
+</section>
+<section class="soft" id="roles"><div class="wrap block"><div class="opener"><div class="issue" aria-hidden="true">役</div><div><div class="eyebrow">役种　/　难度与价值</div><h2>少见的役，值多少点？</h2><p id="leadRoles" class="lead"></p></div></div>
+<div class="card">
+<div class="line row-head"><h3>按计分项目查阅</h3><div class="query"><input type="search" id="roleQuery" aria-label="按役名搜索" placeholder="搜索两仪和、两杯口…"><select id="roleType" aria-label="筛选计分项目"></select></div></div>
+<div class="tablebox" id="roleTable"></div><p class="sub" id="roleTip"></p></div>
+<div class="card contrast">
+<div class="line row-head"><div><div class="eyebrow">拆开一手牌</div><h3 id="inspectTitle"></h3></div><label>切换项目 <select id="inspect"></select></label></div>
+<div id="roleBody"></div></div>
+<div class="splitTitle"><h3>两种役，往往一起出现吗？</h3></div>
+<div class="card"><div class="line row-head"><div class="query"><select id="roleA" aria-label="第一项"></select><span class="times">×</span><select id="roleB" aria-label="第二项"></select><button type="button" class="ghost" id="swap">互换</button></div><div id="roleCombos" class="quick"></div></div>
+<div id="matchup"></div></div>
+<div class="duo"><article class="card"><h3>如果少一翻</h3><p class="sub">固定当前拆法与和法，只把该役的翻值降低一翻。</p><div id="demote"></div></article>
+<article class="card"><h3>如何看待现行翻值</h3><div id="roleArgument"></div></article></div>
+</div></section>
+<section id="score" class="wrap block">
+<div class="opener"><div class="issue" aria-hidden="true">符</div><div><div class="eyebrow">符数　/　翻数与打点</div><h2>多出的符，有多少真的换成了点？</h2><p class="lead" id="leadFu"></p></div></div>
+<div class="card"><div class="line row-head"><div><h3 id="distributionName">进位后的符数</h3><p class="sub" id="distributionDenom"></p></div><div id="distributionSwitch" class="segment"></div></div>
+<div id="bars"></div><div id="focusStat"></div></div>
+<div class="card"><h3>加符与附翻的支付效果</h3><div id="extra"></div><p class="sub">“至少一项加符”和“全部附翻”分别去重。附一翻、附二翻取其一。各行之间存在包含关系。</p></div>
+<div class="duo"><article class="card"><h3>亲自开杠后</h3><div id="kanTable"></div></article><article class="card"><h3>一桌有几家立直</h3><div id="riTable"></div></article></div>
+</section>
+<section id="people" class="soft"><div class="wrap block">
+<div class="opener"><div class="issue" aria-hidden="true">局</div><div><div class="eyebrow">24 个程序　/　十战成绩与打法</div><h2>以十个半庄为一组</h2><p class="lead" id="leadPlayers"></p></div></div>
+<div class="card"><div class="line row-head"><h3>同组净素点最高者夺冠</h3><div class="segment" id="playerGroups"></div></div>
+<div id="players"></div></div>
+<div class="card"><div class="line row-head"><h3>巡目与收支</h3><select id="player" aria-label="选择程序或类别"></select></div><div id="playerFocus"></div></div>
+<div class="duo"><article class="card"><h3>哪一巡立直？</h3><div id="turnRi"></div></article><article class="card"><h3>哪一巡和牌？</h3><div id="turnWin"></div></article></div>
+</div></section>
+<section id="tables" class="wrap block">
+<div class="opener"><div class="issue" aria-hidden="true">录</div><div><div class="eyebrow">查表　/　数据与方法</div><h2>逐项核对</h2><p class="lead" id="leadFiles"></p></div></div>
+<div class="card"><div class="query line" id="picker"><select id="sheet" aria-label="选择数据表"></select><input id="filter" type="search" aria-label="筛选当前数据表" placeholder="筛选表内内容"><button id="saveCSV" class="primary">导出本表 CSV</button></div>
+<div id="sheetView"></div></div>
+<details class="explanation" open><summary>统计口径与适用范围</summary><div id="methods"></div></details>
+<div class="line endbar"><a class="primary" href="replay.html">浏览实战牌谱</a><button id="printBook">打印研究册</button><a href="#home">回到开头</a></div>
+</section>
+</div>
+</main>
+<div id="monograph" aria-hidden="true"></div>
+<noscript>请开启浏览器的本地脚本功能，以查看图表与逐局牌谱。</noscript>
+<script id="snapshot" type="application/json">@@DATA@@</script>
+<script>@@JS@@</script>
+</body></html>

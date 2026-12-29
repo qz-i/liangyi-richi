@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+ <defs>
+   <pattern id="weft" patternUnits="userSpaceOnUse" width="6" height="6">
+     <path d="M0 0h6M0 2h6M0 4h6" stroke="#061912" stroke-width=".6" opacity=".38"/>
+     <path d="M0 1v2M2 3v2M4 0v1m0 4v1" stroke="#f9e6b2" stroke-width="1" opacity=".42"/>
+   </pattern>
+   <filter id="cloth" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+     <feTurbulence type="fractalNoise" baseFrequency=".25 .38" numOctaves="2" stitchTiles="stitch" result="fibre"/>
+     <feDisplacementMap in="SourceGraphic" in2="fibre" scale="1.9" xChannelSelector="R" yChannelSelector="B"/>
+   </filter>
+ </defs>
+ <path d="M0 0H120V120H0Z" fill="url(#weft)" filter="url(#cloth)"/>
+</svg>

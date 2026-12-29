@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 88 88">
+  <!-- Cross-grain silk and a few irregular weft slubs, held at device scale. -->
+  <defs>
+    <pattern id="weave" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 .5H4M0 2.5H4" stroke="#300f01" opacity=".12"/>
+      <path d="M1.5 0V2m2 0V4" stroke="#fff1c6" opacity=".15"/>
+      <path d="M1.5 2V4m2-4V2" stroke="#391800" opacity=".08"/>
+    </pattern>
+  </defs>
+  <rect width="88" height="88" fill="url(#weave)" opacity=".56"/>
+  <path d="M2 2.5h11m-1 4h3m3 28h18m0-8h6m20-8h4m4-14h8M6 54.5h18m22-6h8M68 72.5h15m-45-2h5m-5 12h12M10 78.5h5M57 56.5h12" stroke="#fbe6b3" opacity=".09"/>
+  <path d="M2 24.5h10m8-6h4m24-4h7m11 22h9M77 52.5h5M42 66.5h16M10 62.5h22m36 14h9m-56 8h4" stroke="#32150c" opacity=".08"/>
+</svg>

@@ -1,0 +1,225 @@
+/* Reserve the space for an open action tray even when it is empty. Keeping
+   the centre fixed avoids moving a discard under the player's pointer. */
+.ly-stage {
+  container-type:size;
+  --bottom-line:clamp(24px,3.8cqh,36px);
+  --lift-room:clamp(13px,2.5cqh,22px);
+  --tray-h:64px;
+  --seat-room:clamp(128px,14.8cqw,225px);
+  --draw-gap:clamp(5px,1.08cqw,16px);
+  --hand-w:min(clamp(26px,min(4.72cqw,7.75vh),76px),calc((100cqw - 2 * var(--seat-room) - 26px - var(--draw-gap)) / 14));
+  --hand-top:calc(var(--bottom-line) + var(--hand-w) / .724);
+  --tray-base:calc(var(--hand-top) + var(--lift-room));
+  --opponent-w:clamp(11px,min(2.15cqw,3.26cqh),32px);
+  --across-axis:10.2cqh;
+  --side-axis:16cqw;
+  --tray-side:calc(var(--side-axis) + .7 * var(--opponent-w) + clamp(7px,1.2cqw,20px));
+  --field-start:calc(var(--across-axis) + .7 * var(--opponent-w) + 9px);
+  --field-end:calc(100cqh - var(--tray-base) - var(--tray-h) - 7px);
+  --middle:calc((var(--field-start) + var(--field-end)) * .5);
+  --dial-w:clamp(118px,12.5cqw,174px);
+  --dial-gap:clamp(64px,9.5cqh,88px);
+  --river-limit:min(2.48cqw,3.88cqh,37px);
+  --river-w:min(var(--river-limit),calc((var(--middle) - var(--field-start) - var(--dial-gap) - 2 * var(--river-gap)) * .241));
+  --half-river:calc(3 * var(--river-w) + 2.5 * var(--river-gap));
+  --river-x:max(calc(.5 * var(--dial-w) + 16px),calc(var(--half-river) + 9px));
+  --left-river:calc(50% - var(--river-x));
+  --right-river:calc(50% + var(--river-x));
+  --across-river:calc(var(--middle) - var(--dial-gap));
+  --self-river:calc(var(--middle) + var(--dial-gap));
+}
+.ly-compass {width:var(--dial-w)}
+.ly-compass-inner {grid-template-columns:repeat(2,minmax(0,1fr))}
+.ly-dora {min-width:0}
+.ly-dora .ly-tile {--tile-w:clamp(13px,1.43vw,23px)}
+.ly-dora:has(.ly-tile:nth-of-type(4)) {gap:2px}
+.ly-dora:has(.ly-tile:nth-of-type(4)) .ly-tile {--tile-w:calc((var(--dial-w) - 80px) / 3)}
+.ly-dora:has(.ly-tile:nth-of-type(5)) > span:first-child {
+  width:2em;
+  white-space:normal;
+  line-height:1;
+  overflow-wrap:anywhere;
+}
+.ly-dora:has(.ly-tile:nth-of-type(5)) .ly-tile {--tile-w:calc((var(--dial-w) - 65px) / 5)}
+.ly-seat--across .ly-hand-group {top:var(--across-axis)}
+.ly-seat--left .ly-hand-group {top:var(--middle);left:var(--side-axis)}
+.ly-seat--right .ly-hand-group {top:var(--middle);left:calc(100% - var(--side-axis))}
+.ly-seat--self .ly-hand-group {bottom:var(--bottom-line);max-width:none}
+.ly-hand-group {gap:min(12px,calc(var(--tile-w) * .22))}
+.ly-melds {gap:min(9px,calc(var(--tile-w) * .22))}
+.ly-melds:empty {display:none}
+.ly-drawn {margin-left:var(--draw-gap)}
+.ly-seat:not(.ly-seat--self) .ly-drawn {margin-left:calc(var(--opponent-w) * .32)}
+.ly-seat:not(.ly-seat--self) :is(.ly-meld,.ly-hand) {gap:clamp(1px,.18cqh,2px)}
+.ly-seat:not(.ly-seat--self) .ly-hand-group:has(.ly-meld:nth-child(3)) {--tile-w:calc(.86 * var(--opponent-w))}
+.ly-seat:not(.ly-seat--self) .ly-hand-group:has(.ly-meld:nth-child(4)) {--tile-w:calc(.8 * var(--opponent-w))}
+.ly-seat--across .ly-seat-identity {
+  top:var(--across-axis);
+  left:auto;
+  right:calc(50% + 8.6 * var(--opponent-w) + 21px);
+  transform:translateY(-50%);
+}
+.ly-seat--left .ly-seat-identity,.ly-seat--right .ly-seat-identity {
+  top:var(--middle);
+  transform:translateY(-50%);
+  max-width:calc(var(--side-axis) - .7 * var(--opponent-w) - 2.3cqw);
+}
+.ly-seat--left .ly-seat-identity {left:1.1cqw}
+.ly-seat--right .ly-seat-identity {right:1.1cqw}
+.ly-seat--self .ly-seat-identity {
+  bottom:calc(var(--bottom-line) + var(--hand-w) / 1.448);
+  transform:translateY(50%);
+  left:1.3cqw;
+  max-width:calc(var(--seat-room) - 2.1cqw);
+}
+.ly-seat-meta {max-width:100%}
+.ly-seat-points {line-height:1.06}
+.ly-table-status {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  left:50%;
+  translate:-50% 0;
+  bottom:0;
+  width:max-content;
+  max-width:94%;
+  height:var(--bottom-line);
+}
+.ly-table-status small {margin:0}
+.ly-status-title {min-width:0}
+.ly-status-title > span {min-width:0}
+.ly-controls {
+  bottom:var(--tray-base);
+  right:var(--tray-side);
+  max-width:calc(100% - 2 * var(--tray-side));
+  flex-direction:row;
+  align-items:flex-end;
+  gap:6px;
+}
+.ly-actions:empty,.ly-waits:empty {display:none}
+.ly-waits:not(:empty) + .ly-actions--ready {margin-top:0}
+.ly-actions {flex:none;min-width:0}
+.ly-waits {min-width:0;pointer-events:auto}
+.ly-action-tray,.ly-wait-strip {
+  max-width:100%;
+  flex-wrap:nowrap;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scrollbar-width:thin;
+}
+.ly-action-tray > *,.ly-wait-strip > * {flex:none}
+.ly-wait-items {flex-wrap:nowrap}
+.ly-action-tray .ly-action--tiles {--tile-w:min(1.8vw,26px)}
+.ly-stage .ly-seat .ly-river-deep {--river-fit:.74}
+.ly-stage .ly-seat .ly-river-long {--river-fit:.59}
+.ly-river-sideways > .ly-tile {transform:rotate(-90deg) scale(.79)}
+@media (max-width:1130px) {
+  .ly-stage {--side-axis:16.8cqw}
+  .ly-seat--left .ly-seat-identity,.ly-seat--right .ly-seat-identity {gap:4px}
+}
+@media (max-width:980px) and (min-width:701px), (max-width:980px) and (orientation:landscape) {
+  .ly-seat--left .ly-seat-identity,.ly-seat--right .ly-seat-identity {
+    display:grid;
+    justify-items:center;
+    grid-template-columns:minmax(0,1fr);
+    row-gap:3px;
+    width:clamp(67px,11.9cqw,100px);
+  }
+  .ly-seat--right .ly-seat-identity .ly-avatar {order:0}
+  .ly-seat--left .ly-seat-meta,.ly-seat--right .ly-seat-meta {text-align:center}
+  .ly-seat--left .ly-seat-name,.ly-seat--right .ly-seat-name {justify-content:center}
+  .ly-seat--left .ly-riichi-badge,.ly-seat--right .ly-riichi-badge {
+    order:0;
+    writing-mode:horizontal-tb;
+    padding:1px 5px;
+  }
+}
+@media (max-height:680px) {
+  .ly-stage {
+    --dial-gap:54px;
+    --across-axis:8.2cqh;
+    --bottom-line:22px;
+    --lift-room:13px;
+    --river-gap:1px;
+    --field-start:calc(var(--across-axis) + .7 * var(--opponent-w) + 6px);
+  }
+  .ly-compass-inner {padding-block:3px}
+  .ly-live-count > strong {font-size:21px}
+  .ly-round {font-size:13px}
+  .ly-dora .ly-tile {--tile-w:15px}
+}
+@media (max-width:930px), (max-height:530px) {
+  .ly-stage {--tray-h:52px}
+  .ly-action-tray .ly-action--tiles {--tile-w:18px}
+  .ly-seat-identity {gap:4px}
+}
+@media (max-height:530px) and (orientation:landscape) {
+  .ly-stage {
+    --bottom-line:18px;
+    --lift-room:9px;
+    --dial-w:95px;
+    --dial-gap:38px;
+    --hand-w:min(6.55vh,calc((100cqw - 235px) / 14));
+    --across-axis:7.6cqh;
+    --side-axis:16.3cqw;
+    --opponent-w:min(3.3cqh,18px);
+    --field-start:calc(var(--across-axis) + .7 * var(--opponent-w) + 4px);
+    --field-end:calc(100cqh - var(--tray-base) - 54px);
+  }
+  .ly-seat--self .ly-seat-identity {max-width:98px}
+  .ly-status-title {font-size:10px}
+  .ly-compass-inner {padding:2px 3px;gap:1px}
+  .ly-compass-footer {font-size:8px;margin-block:1px;padding-block:0}
+  .ly-compass::before,.ly-compass::after {display:none}
+  .ly-round {font-size:11px}
+  .ly-live-count > strong {font-size:17px}
+  .ly-dora {min-height:12px;gap:2px}
+  .ly-dora .ly-tile {--tile-w:10px}
+  .ly-controls {--tray-side:17.7cqw}
+}
+@media (max-width:700px) and (orientation:portrait) {
+  .ly-stage {
+    --bottom-line:clamp(20px,3.45cqh,32px);
+    --lift-room:clamp(10px,2.15cqh,17px);
+    --draw-gap:clamp(5px,1.55cqw,9px);
+    --hand-w:calc((100cqw - 25px - var(--draw-gap)) / 14);
+    --tray-base:calc(var(--hand-top) + var(--lift-room) + 46px);
+    --tray-side:3cqw;
+    --opponent-w:min(4.1cqw,2.85cqh,24px);
+    --side-axis:8.6cqw;
+    --across-axis:clamp(57px,13cqh,139px);
+    --middle:calc((var(--field-start) + var(--field-end)) / 2);
+    --river-gap:1px;
+    --river-limit:min(4.65cqw,31px);
+    --dial-w:clamp(85px,27.4cqw,148px);
+    --dial-gap:clamp(55px,10.2cqh,100px);
+    --river-x:max(calc(.5 * var(--dial-w) + 10px),calc(var(--half-river) + 6px));
+  }
+  .ly-compass::before {inset:-5px;border-radius:16px}
+  .ly-compass::after {inset:-2px;border-radius:14px}
+  .ly-dora .ly-tile {--tile-w:clamp(10px,3.6cqw,18px)}
+  .ly-seat--self .ly-seat-identity {left:3cqw;bottom:calc(var(--hand-top) + var(--lift-room));transform:none;max-width:68%}
+  .ly-seat--across .ly-seat-identity {left:50%;right:auto;top:calc(var(--across-axis) * .44);transform:translate(-50%,-50%)}
+  .ly-seat--left .ly-seat-identity,.ly-seat--right .ly-seat-identity {
+    top:calc(var(--across-axis) + var(--opponent-w) * .7 + 11px);
+    transform:none;
+    max-width:32%;
+  }
+  .ly-seat--left .ly-seat-identity {left:3cqw}
+  .ly-seat--right .ly-seat-identity {right:3cqw}
+  .ly-seat--self :is(.ly-hand,.ly-meld) {gap:1px}
+  .ly-controls {max-width:94cqw}
+}
+@media (max-width:700px) and (orientation:portrait) and (max-height:680px),
+       (max-width:700px) and (orientation:portrait) and (min-aspect-ratio:7/10) {
+  .ly-stage {--across-axis:clamp(55px,10cqh,84px)}
+  .ly-seat--left .ly-seat-identity,.ly-seat--right .ly-seat-identity {
+    top:calc(var(--across-axis) * .44);
+    transform:translateY(-50%);
+  }
+  .ly-seat--left .ly-seat-identity {left:1cqw}
+  .ly-seat--right .ly-seat-identity {right:1cqw}
+  .ly-seat .ly-seat-identity {max-width:32cqw}
+  .ly-seat .ly-avatar {width:clamp(21px,6.8cqw,28px)}
+}

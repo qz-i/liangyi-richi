@@ -1,0 +1,249 @@
+/* The upper rail holds the last play, so no popover is needed over the rivers. */
+.ly-board-header {
+  padding-inline:clamp(15px,2.6vw,52px);
+  background:
+    linear-gradient(174deg,#8c52352e,transparent 39%),
+    linear-gradient(90deg,#132823,#0e2623 40%,#112420 62%,#0a211f);
+}
+.ly-board-header::after {
+  position:absolute;right:0;bottom:-1px;left:0;height:2px;content:"";
+  background:linear-gradient(90deg,#79522b00,#cdac6d88 20%,#ffdf9c 50%,#cdac6d88 80%,#79522b00);
+  pointer-events:none;
+}
+.ly-board-brand strong {font-size:clamp(20px,1.8vw,30px)}
+.ly-board-brand > svg {width:clamp(32px,3vw,43px);height:auto}
+.ly-board-commands {gap:clamp(4px,1.22vw,22px)}
+.ly-board-commands [hidden],.ly-table-ledger[hidden],.ly-finger-guide[hidden] {display:none}
+.ly-board-commands .ly-command {
+  min-height:34px;padding:5px 6px;position:relative;gap:5px;
+  color:#e1d4b5;letter-spacing:.03em;font-weight:500;
+  border:1px solid transparent;border-radius:7px;
+  transition:color .12s,background-color .13s,border-color .12s,transform .12s;
+}
+.ly-command:active { transform:translateY(1px) scale(.955) }
+.ly-board-commands .ly-command:is(:hover,:focus-visible) {background-color:#e0c28b10;border-color:#a9906148;color:#ffecb9}
+.ly-board-commands .ly-call-policy,.ly-board-commands .ly-speed {
+  background-color:#081d1b;color:#e9ce97;border-color:#dfbe7938;
+  box-shadow:inset 0 1px 2px #031513a9,0 1px 1px #fff5bf13;
+  padding-inline:10px;
+}
+.ly-board-commands .ly-call-policy[aria-pressed="true"] {
+  background-color:#783729;border-color:#e89666bd;color:#ffe3be;
+}
+.ly-call-policy[aria-pressed="true"]::after {
+  content:"";width:23px;height:1.5px;background:currentColor;
+  position:absolute;top:50%;left:8px;transform:rotate(-46deg);box-shadow:0 1px 0 #47190f;
+}
+.ly-speed[data-tempo="fast"] {color:#b2f4d7}
+.ly-speed[data-tempo="slow"] {color:#f0b78f}
+.ly-current-play {
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  color:#d2c8b1;white-space:nowrap;min-width:0;
+  position:absolute;left:48%;transform:translateX(-50%);
+  font:13px var(--ly-sans);letter-spacing:.04em;pointer-events:none;
+  --tile-w:clamp(21px,3.85vh,33px);
+}
+.ly-current-play:empty {display:none}
+.ly-current-play small {font:11px var(--ly-sans);color:#bad2be;padding-left:9px;border-left:1px solid #e1c38a40}
+.ly-current-play b {font:600 clamp(15px,1.22vw,22px) var(--ly-serif);color:#f8e1af}
+.ly-current-play .ly-tile {animation:ly-present 148ms cubic-bezier(.2,.88,.26,1.18)}
+@keyframes ly-present { from {transform:translateY(-4px) rotate(-4deg);opacity:.35} }
+/* The four markers sit astride the table trim. Opaque backing keeps digits off the pattern. */
+.ly-seat-identity {
+  padding:5px;border-radius:10px;isolation:isolate;line-height:1.12;
+  border:1px solid #b49155ab;
+  background:linear-gradient(107deg,#315045,#132b26 36%,#0e2622 84%,#213b31);
+  box-shadow:inset 0 0 0 1px #060f0f,inset 0 0 0 2px #c5a06439,
+    inset 0 5px 9px #f1e4b609,0 3px 2px #081511a9,0 5px 13px #0319149e;
+  transition:border-color .17s ease,box-shadow .2s ease;
+}
+.ly-seat-identity::after {
+  content:"";position:absolute;inset:2px;z-index:-1;opacity:.10;
+  background:url('../art/table-damask.svg') center / 90px 90px;
+  border-radius:8px;pointer-events:none;
+}
+.ly-seat-identity::before {left:14%;bottom:0;width:72%}
+.ly-seat--current .ly-seat-identity,.ly-seat--claiming .ly-seat-identity {
+  background:linear-gradient(111deg,#254f3e,#174139 64%,#25463a);
+  border-color:#b9d5a4;
+  box-shadow:inset 0 0 0 1px #08221f,inset 0 0 0 2px #ccf7bd3b,
+    0 3px 2px #061613a9,0 3px 16px #84e6b14d;
+}
+.ly-seat-meta {padding-inline:2px}
+.ly-seat-name {line-height:1.28;color:#f5eacf;min-width:0}
+.ly-seat-points {color:#ffe7ad;font-weight:600;letter-spacing:.012em}
+.ly-seat-name small {color:#ffe2a5}
+.ly-seat-wind {background:linear-gradient(143deg,#a94936,#6e231c);box-shadow:inset 0 0 0 2px #6b261a,inset 0 0 0 3px #e8bc774a;color:#ffe5a6}
+.ly-seat--right .ly-seat-identity {background-image:linear-gradient(252deg,#315045,#132b26 35%,#0e2622 84%,#213b31)}
+.ly-seat--right .ly-riichi-badge {order:-1}
+.ly-riichi-badge {margin:0 1px;line-height:1.2}
+.ly-table * { -webkit-tap-highlight-color:transparent }
+.ly-table .ly-hand-tile {touch-action:none}
+.ly-hand-tile .ly-tile {pointer-events:none}
+.ly-hand-tile > .ly-tile {transition:transform 107ms cubic-bezier(.16,.9,.25,1.1),box-shadow .14s ease}
+.ly-hand-tile.ly-in-call > .ly-tile {
+  transform:translateY(-7%) scale(1.018);
+  box-shadow:inset 0 -1px 1px #16393054,0 0 0 2px #ffcf70,0 0 14px #ebbc51a3,0 8px 5px #03100e70;
+}
+.ly-finger-guide {
+  position:absolute;z-index:12;
+  display:flex;flex-direction:column;gap:4px;align-items:center;
+  width:66px;transform:translate(-50%,-100%);pointer-events:none;
+  padding:5px;border-radius:10px;border:1px solid #d8ae73;
+  background:linear-gradient(145deg,#34574b,#17342e 72%);box-shadow:0 7px 21px #02100d88;
+  --tile-w:41px;font:600 12px var(--ly-serif);color:#fcedc6;
+}
+.ly-finger-guide::after {
+  content:"";position:absolute;bottom:-5px;left:calc(50% - 5px);width:9px;height:9px;
+  border-right:1px solid #d8ae73;border-bottom:1px solid #d8ae73;rotate:45deg;
+  background:#17342e;
+}
+.ly-table .ly-river-tile {isolation:isolate}
+.ly-table .ly-last-discard:not(.ly-river-called) {z-index:2}
+.ly-table .ly-last-discard:not(.ly-river-called) > .ly-tile {
+  outline:1.4px solid #ffe4a2;outline-offset:0;
+  box-shadow:inset 0 0 0 1px #cb8f4a6b,0 0 0 1px #ae6837,0 0 11px #ffd285b5,0 2px 4px #011613a1;
+}
+.ly-table .ly-last-marker {
+  width:clamp(5px,.48vw,8px);height:clamp(5px,.48vw,8px);top:-2px;right:-2px;
+  border:1px solid #ffe3a3;background:#b83e25;
+  box-shadow:0 1px 3px #4c1b17,0 0 6px #ffbc70a3;
+  animation:ly-tip 1.5s ease-in-out infinite;
+}
+@keyframes ly-tip {50% {scale:1.23;box-shadow:0 1px 2px #4c1b17,0 0 7px #ffce92}}
+.ly-river-tile.ly-river-called::before {
+  content:"";position:absolute;inset:7%;background:linear-gradient(136deg,transparent 48%,#fffde4b0 49%,#fffde4b0 51%,transparent 52%);
+  z-index:3;pointer-events:none;
+}
+.ly-table .ly-tile-match {
+  outline:1.6px solid #b2ffc9;outline-offset:0;
+  filter:brightness(1.025) drop-shadow(0 0 3px #62eda493);
+}
+.ly-river-tile .ly-tile-match::after {
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:#62eb9c38;box-shadow:inset 0 0 0 1px #1b99547d;
+}
+.ly-compass-inner {cursor:pointer;outline-offset:5px}
+.ly-compass-inner:focus-visible {outline:2px solid #ffe8a4}
+.ly-compass-inner[aria-expanded="true"] {box-shadow:0 0 14px #d6c28ba8}
+.ly-compass-inner .ly-dora::after {
+  display:inline-block;content:"";width:4px;height:4px;rotate:45deg;
+  border:solid #f4d8a2a0;border-width:1px 1px 0 0;margin-left:3px;
+}
+.ly-table-ledger {
+  z-index:18;position:absolute;left:50%;top:var(--middle);
+  transform:translate(-50%,-50%);width:min(312px,91%);padding:16px 19px;
+  color:#ffebc1;font-variant-numeric:tabular-nums;
+  border:1px solid #e6bb77;border-radius:14px;
+  background:linear-gradient(154deg,#235049f7,#132d29fa 45%,#112924fa),url('../art/table-damask.svg');
+  box-shadow:inset 0 0 0 3px #082322,inset 0 0 0 4px #cfac6d70,0 12px 46px #021714d6;
+  animation:ly-desk-open .17s cubic-bezier(.2,.83,.3,1) both;
+}
+@keyframes ly-desk-open {from {opacity:0;scale:.96;translate:0 4px}}
+.ly-table-ledger header,.ly-table-ledger footer,.ly-ledger-row {display:flex;align-items:center;gap:10px}
+.ly-table-ledger header {justify-content:space-between;margin-bottom:7px}
+.ly-table-ledger header b {font:700 18px var(--ly-serif);letter-spacing:.12em}
+.ly-table-ledger header small {color:#c3c9b0;font-size:11px}
+.ly-ledger-row {padding:5px 0;border-top:1px solid #d4d4b423;color:#f7e9cb;font-size:13px}
+.ly-ledger-row[data-me] {color:#ffdb92}
+.ly-ledger-row i {font:600 14px var(--ly-serif);display:grid;place-items:center;width:24px;height:24px;border:1px solid #bfa3698f;border-radius:6px}
+.ly-ledger-row span {flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ly-ledger-row b {font-size:15px}
+.ly-ledger-row em {text-align:right;font:12px var(--ly-sans);min-width:58px}
+.ly-ledger-row em[data-sign="-1"] {color:#9edfb7}
+.ly-ledger-row em[data-sign="1"] {color:#ffaf93}
+.ly-table-ledger footer {border-top:1px solid #bc995b57;justify-content:center;font-size:13px;padding-top:10px;color:#f2dcad;--tile-w:28px}
+.ly-action-tray {
+  gap:7px;padding:6px;border-radius:12px;
+  background:linear-gradient(142deg,#1d423b,#0e2623 65%,#15312b);
+  transform-origin:right bottom;
+}
+.ly-action-tray .ly-action {
+  min-width:62px;min-height:48px;
+  font:650 clamp(16px,1.4vw,22px)/1.15 var(--ly-serif);letter-spacing:.07em;
+  box-shadow:inset 0 1px 0 #fffac863,inset 0 -3px 1px #04180f66,0 2px 3px #071f19d1;
+  border-radius:8px;
+  transition:box-shadow .10s ease,scale .095s ease,filter .10s ease,translate .10s ease;
+}
+.ly-action-tray .ly-action--quiet {font-size:14px;letter-spacing:0}
+.ly-action-tray .ly-action--red {
+  border-color:#f1b982;color:#fff2cb;
+  background:linear-gradient(158deg,#c25b42,#962c20 64%,#651911);
+}
+.ly-action-tray .ly-action:is([data-type="ron"],[data-type="tsumo"]) {
+  background:linear-gradient(156deg,#fff0bc 0%,#f0d39a 34%,#d7a65a 82%,#b97e43);
+  color:#401f13;border:1px solid #ffe4a6;
+  box-shadow:inset 0 1px 2px #ffffe8bf,inset 0 -3px 1px #92491e55,0 0 10px #d9a55080;
+}
+.ly-action-tray .ly-action:active {scale:.959;translate:0 2px;filter:brightness(1.06)}
+.ly-claim-context {display:inline-flex;align-items:center;gap:6px;--tile-w:27px;color:#dfd4b9}
+.ly-claim-context > b {font:600 15px var(--ly-serif)}
+.ly-action-tray--choice .ly-action--tiles {letter-spacing:0}
+.ly-call-taken {display:inline-flex;position:relative;transform:translateY(-3px)}
+.ly-call-taken .ly-tile {outline:1.5px solid #ffda7f;outline-offset:0}
+.ly-wait-strip {max-width:min(88vw,610px);gap:6px;padding:7px 10px;--tile-w:clamp(18px,1.9vw,26px);font-size:12px}
+.ly-wait-title b {color:#fff0c7;font-weight:600}
+.ly-wait-item small {font-weight:700;font-size:12px;color:#a6e8c0}
+.ly-wait-title.is-furiten {color:#ffb89a}
+.ly-wait-items {gap:5px}
+.ly-table-status {color:#e6e3ce}
+.ly-table-status .ly-status-title {text-shadow:0 1px 3px #04120f}
+@media (max-width:1130px) {
+  .ly-current-play {left:43%}
+  .ly-board-commands {gap:3px}
+  .ly-board-commands .ly-command {padding:5px}
+  .ly-call-policy[aria-pressed="true"]::after {left:3px}
+  .ly-seat-identity {gap:5px}
+  .ly-current-play small {display:none}
+}
+@media (max-width:930px),(max-height:530px) {
+  .ly-board-brand > div {display:block}
+  .ly-board-brand strong {font-size:18px}
+  .ly-board-brand .ly-board-mode {display:none}
+  .ly-board-commands .ly-command {padding:5px;justify-content:center;min-width:34px}
+  .ly-board-commands .ly-command > span:not(:first-child) {display:none}
+  .ly-board-commands .ly-speed span {display:inline;font-size:11px}
+  .ly-current-play {left:44%;gap:5px;font-size:11px}
+  .ly-seat-identity {padding:3px}
+  .ly-action-tray .ly-action {min-height:40px;min-width:44px;font-size:14px;padding:4px 8px}
+  .ly-action-tray .ly-action--quiet {font-size:12px}
+  .ly-action-tray {gap:4px;padding:4px}
+  .ly-action-tray--choice .ly-action--tiles {--tile-w:18px;padding:4px}
+  .ly-claim-context {--tile-w:22px}
+  .ly-wait-strip {padding:4px 6px;font-size:10px}
+  .ly-finger-guide {--tile-w:33px;width:55px}
+}
+@media (max-width:660px) {
+  .ly-board-header {padding-inline:9px;gap:5px}
+  .ly-board-brand {gap:0}
+  .ly-board-brand > div {display:none}
+  .ly-board-brand > svg {width:30px}
+  .ly-current-play {position:static;transform:none;flex:1;justify-content:flex-start;gap:4px;--tile-w:19px}
+  .ly-current-play b {font-size:13px}
+  .ly-current-play > span {font-size:10px;letter-spacing:0}
+  .ly-board-commands {gap:2px}
+  .ly-action-tray {max-width:95vw}
+  .ly-claim-context {gap:3px}
+  .ly-claim-context b {display:none}
+  .ly-wait-items {gap:3px;--tile-w:16px}
+  .ly-wait-item small {font-size:10px}
+}
+@media (max-width:415px) {
+  .ly-current-play > span {display:none}
+  .ly-board-commands .ly-speed svg {display:none}
+  .ly-board-commands .ly-speed span {display:block;padding-inline:1px}
+  .ly-current-play .ly-tile {--tile-w:20px}
+  .ly-action-tray .ly-action {padding-inline:7px;min-width:40px}
+  .ly-action-tray .ly-action--tiles {padding-inline:4px;min-width:35px}
+  .ly-claim-context {padding:0 3px}
+}
+@media (max-width:352px) {
+  .ly-board-brand {display:none}
+}
+@media (max-height:500px) {
+ .ly-table-ledger {padding:10px 16px}
+ .ly-table-ledger header {margin-bottom:2px}
+ .ly-table-ledger footer {padding-top:6px;--tile-w:20px}
+ .ly-ledger-row {padding-block:3px}
+ .ly-finger-guide {--tile-w:25px;width:48px;padding:4px}
+}
