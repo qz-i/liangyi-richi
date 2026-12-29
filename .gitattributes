@@ -1,0 +1,10 @@
+# Keep the exact bytes used by the checkpoint hashes on every platform.
+/review/study/v14/** -text
+/checkpoints/history/*.zip binary
+/checkpoints/index.json -text
+*.wasm binary
+*.webp binary
+*.mp3 binary
+*.pdf binary
+*.zip binary
+*.sh text eol=lf

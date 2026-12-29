@@ -1,0 +1,29 @@
+# Local environments, hosting metadata, credentials and generated data
+/.aws/
+/.codex/
+/.agents/
+/.npm-cache/
+/.train/
+/scratch/
+/attachments/
+/library-files/
+/generated_images/
+/shared/
+/output/
+/work/
+**/.openai/
+**/.env*
+**/.dev.vars*
+**/__pycache__/
+*.pyc
+*.work
+*.part
+*.sqlite*
+node_modules/
+# In this workspace only the selected training snapshot is tracked.
+/review/*
+!/review/study/
+/review/study/*
+!/review/study/v14/
+/review/study/v14/*
+!/review/study/v14/models/
